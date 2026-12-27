@@ -3,336 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>蔡詩妤 Sibyl Tsai — Photography & Visual Storytelling</title>
+  <title>SIBYL TSAI PHOTOGRAPHY</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text: #1f1f1f;
-      --muted: #6e6e6e;
-      --border: #e6e6e6;
-      --accent: #111111;
+      --bg: #ffffff;
+      --paper: #f6f5f2;
+      --ink: #161616;
+      --muted: #6b6b68;
+      --line: #e5e3de;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
     }
     a { color: inherit; text-decoration: none; }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 40;
       background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 18px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    .nav {
+      max-width: 1240px; margin: 0 auto; padding: 18px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
     }
-    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.06em; }
-    .brand span { font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.92rem; }
-    nav a:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }
+    .brand { font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.82rem; letter-spacing: 0.16em; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--ink); }
 
+    /* Hero */
     .hero {
-      max-width: 1180px; margin: 0 auto; padding: 72px 24px 56px;
-      border-bottom: 1px solid var(--border);
+      position: relative; min-height: 76vh;
+      display: grid; place-items: center; text-align: center;
+      background: #0c1821 center/cover no-repeat;
+      color: #fff; padding: 80px 24px;
     }
-    .hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 12px; }
-    .hero .tagline { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }
-    .hero .bio { max-width: 720px; font-size: 0.98rem; color: #333; }
-    .hero .bio-en { max-width: 720px; font-size: 0.9rem; color: var(--muted); margin-top: 12px; font-style: italic; }
+    .hero::after {
+      content: ""; position: inset 0; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.28), rgba(0,0,0,0.52));
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3.1rem); font-weight: 400; letter-spacing: 0.12em; margin-bottom: 14px; }
+    .hero p { font-size: 0.95rem; letter-spacing: 0.18em; opacity: 0.9; }
 
-    section { max-width: 1180px; margin: 0 auto; padding: 64px 24px; border-bottom: 1px solid var(--border); }
-    .sec-title { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px; }
-    .sec-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 32px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 84px 28px; border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .sec-head h2 { font-size: 1.4rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
+    .sec-head span { font-size: 0.88rem; color: var(--muted); }
 
-    /* Portfolio Filter & Grid */
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .filter-btn {
-      padding: 6px 16px; border: 1px solid var(--border); background: var(--surface);
-      border-radius: 999px; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+    /* Works Banners */
+    .banners { display: grid; gap: 18px; }
+    .banner {
+      position: relative; height: 240px; background: var(--paper); overflow: hidden;
+      display: grid; place-items: center; border: 1px solid var(--line);
     }
-    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+    .banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
+    .banner-label {
+      position: relative; z-index: 1; padding: 12px 28px;
+      border: 1px solid rgba(255,255,255,0.85); color: #fff;
+      background: rgba(0,0,0,0.35); letter-spacing: 0.24em; font-size: 0.95rem;
     }
-    .photo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
-    }
-    .photo-card img {
-      width: 100%; height: 220px; object-fit: cover; display: block; background: #eee;
-    }
-    .photo-card .meta { padding: 14px 16px; }
-    .photo-card .tag { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .photo-card h3 { font-size: 1rem; margin-top: 4px; }
 
-    /* Services */
-    .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
-    .service-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px;
+    /* Filter & 3-col Grid */
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab {
+      padding: 8px 18px; border: 1px solid var(--line); background: #fff;
+      font-size: 0.78rem; letter-spacing: 0.16em; cursor: pointer;
     }
-    .service-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
-    .service-card .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; display: block; }
-    .service-card p { font-size: 0.94rem; color: #333; }
+    .tab.active, .tab:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* Videos */
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-    .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .video-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
-    .video-card .v-info { padding: 16px; }
-    .video-card h3 { font-size: 1rem; margin-bottom: 6px; }
-    .video-card p { font-size: 0.88rem; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .tile {
+      position: relative; aspect-ratio: 1 / 1; background: var(--paper);
+      overflow: hidden; cursor: pointer; border: 1px solid var(--line);
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile .placeholder {
+      width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
+      padding: 16px; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.12em;
+    }
 
-    /* Blog / Stories */
-    .story-list { display: grid; gap: 24px; }
-    .story-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px;
+    /* Prints */
+    .prints-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .book { border: 1px solid var(--line); background: var(--paper); padding: 20px; }
+    .book-cover { aspect-ratio: 4 / 3; background: #e8e5de; display: grid; place-items: center; margin-bottom: 16px; color: var(--muted); font-size: 0.85rem; }
+    .book h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 6px; }
+    .book .price { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .btn {
+      display: inline-block; padding: 9px 18px; border: 1px solid var(--ink);
+      font-size: 0.78rem; letter-spacing: 0.16em; background: transparent; cursor: pointer;
     }
-    .story-card h3 { font-size: 1.18rem; margin-bottom: 12px; line-height: 1.5; }
-    .story-card .excerpt { font-size: 0.95rem; color: #333; white-space: pre-line; }
-    details summary {
-      margin-top: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #111;
+    .btn:hover { background: var(--ink); color: #fff; }
+
+    /* Services / Videos / Stories */
+    .two-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { border: 1px solid var(--line); padding: 24px; background: #fff; }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-bottom: 14px; background: #111; }
+    .stories { display: grid; gap: 18px; }
+    .story { border: 1px solid var(--line); padding: 26px; background: var(--paper); }
+    .story h3 { font-size: 1.08rem; margin-bottom: 10px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      display: none; place-items: center; z-index: 100; padding: 24px;
     }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
 
     footer {
-      max-width: 1180px; margin: 0 auto; padding: 48px 24px;
+      max-width: 1240px; margin: 0 auto; padding: 44px 28px;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      font-size: 0.9rem; color: var(--muted);
+      font-size: 0.85rem; color: var(--muted);
     }
-    .social-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .social-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (max-width: 900px) {
+      .grid-3, .prints-grid, .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid-3, .prints-grid, .two-col { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <header class="sans">
+    <div class="nav">
+      <a href="#top" class="brand">Sibyl Tsai Photography</a>
+      <nav>
+        <a href="#works">WORKS</a>
+        <a href="#gallery">PORTRAIT / STAGES / TRAVEL</a>
+        <a href="#prints">PRINTS</a>
+        <a href="#services">ABOUT & SERVICE</a>
+        <a href="#videos">VIDEO</a>
+        <a href="#stories">STORIES</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="nav-inner">
-    <a href="#" class="brand">蔡詩妤 <span>Sibyl Tsai</span></a>
-    <nav>
-      <a href="#works">WORKS 作品集</a>
-      <a href="#services">SERVICE 服務項目</a>
-      <a href="#videos">VIDEO 影像紀錄</a>
-      <a href="#stories">STORIES 紀實與隨筆</a>
-      <a href="#contact">CONTACT 聯絡</a>
-    </nav>
-  </div>
-</header>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <h1>「影像是你在我眼裡的樣子。」</h1>
+      <p class="sans">PHOTOGRAPHY · DOCUMENTARY · PORTRAIT · STAGES · TRAVEL</p>
+    </div>
+  </section>
 
-<div class="hero">
-  <h1>「影像是你在我眼裡的樣子。」</h1>
-  <p class="tagline">Photography · Documentary · Travel · Portrait</p>
-  <p class="bio">
-    來自台中日南，那個出去玩會被說很會拍照的攝影師，心思細膩、高度敏感，對探索自我跟世界很感興趣，人生願望是看熊抓鮭魚。
-  </p>
-  <p class="bio-en">
-    From a countryside called Rinan in Taiwan — the friend known for “taking good photos.” Sensitive, observant, always exploring the self. Just a quiet soul who dreams of watching bears catch salmon.
-  </p>
-</div>
+  <section class="wrap" id="works">
+    <div class="sec-head">
+      <h2>Works</h2>
+      <span class="sans">精選系列入口</span>
+    </div>
+    <div class="banners sans">
+      <a class="banner" href="#gallery" onclick="setCat('travel')">
+        <img src="images/works-travel.jpg" alt="Travel" onerror="this.style.display='none'" />
+        <div class="banner-label">TRAVEL</div>
+      </a>
+      <div class="banner">
+        <div class="banner-label" style="color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,0.75)">SPACE (COMING SOON)</div>
+      </div>
+      <a class="banner" href="#gallery" onclick="setCat('portrait')">
+        <img src="images/works-portrait.jpg" alt="Portrait" onerror="this.style.display='none'" />
+        <div class="banner-label">PORTRAIT</div>
+      </a>
+      <a class="banner" href="#gallery" onclick="setCat('stage')">
+        <img src="images/works-stage.jpg" alt="Stage" onerror="this.style.display='none'" />
+        <div class="banner-label">STAGE</div>
+      </a>
+      <a class="banner" href="#prints">
+        <img src="images/works-prints.jpg" alt="Prints" onerror="this.style.display='none'" />
+        <div class="banner-label">PRINTS</div>
+      </a>
+    </div>
+  </section>
 
-<section id="works">
-  <h2 class="sec-title">WORKS 攝影作品集</h2>
-  <p class="sec-sub">涵蓋旅遊、人像、舞台演出、地標紀實與日常風景（請將 Weebly 匯出的 uploads 資料夾放置於同層目錄以顯示照片）</p>
+  <section class="wrap" id="gallery">
+    <div class="sec-head">
+      <h2>Gallery</h2>
+      <span class="sans">將照片放進 GitHub 的 <code>images/</code> 資料夾即可顯示</span>
+    </div>
+    <div class="tabs sans">
+      <button class="tab active" data-cat="all">ALL</button>
+      <button class="tab" data-cat="portrait">PORTRAIT</button>
+      <button class="tab" data-cat="stage">STAGES</button>
+      <button class="tab" data-cat="travel">TRAVEL</button>
+    </div>
+    <div class="grid-3" id="photoGrid"></div>
+  </section>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="filterWorks('all', this)">全部 ALL</button>
-    <button class="filter-btn" onclick="filterWorks('travel', this)">旅遊 TRAVEL</button>
-    <button class="filter-btn" onclick="filterWorks('stage', this)">舞台 STAGES</button>
-    <button class="filter-btn" onclick="filterWorks('portrait', this)">人像 PORTRAIT</button>
-    <button class="filter-btn" onclick="filterWorks('event', this)">活動 EVENT</button>
-    <button class="filter-btn" onclick="filterWorks('landmark', this)">地標 & 生活</button>
-  </div>
+  <section class="wrap" id="prints">
+    <div class="sec-head">
+      <h2>The Andes Prints</h2>
+      <span class="sans">攝影集與印刷品</span>
+    </div>
+    <div class="prints-grid sans">
+      <article class="book">
+        <div class="book-cover">THE ANDES Vol.1 Chile</div>
+        <h3>The Andes Vol.1 Chile</h3>
+        <div class="price">$1,400.00</div>
+        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.1%20Chile">INQUIRE / ORDER</a>
+      </article>
+      <article class="book">
+        <div class="book-cover">THE ANDES Vol.2 Bolivia</div>
+        <h3>The Andes Vol.2 Bolivia</h3>
+        <div class="price">$1,400.00</div>
+        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.2%20Bolivia">INQUIRE / ORDER</a>
+      </article>
+      <article class="book">
+        <div class="book-cover">THE ANDES Vol.3 Peru</div>
+        <h3>The Andes Vol.3 Peru</h3>
+        <div class="price">$1,400.00</div>
+        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.3%20Peru">INQUIRE / ORDER</a>
+      </article>
+    </div>
+  </section>
 
-  <div class="gallery-grid" id="gallery">
-    <div class="photo-card" data-cat="travel">
-      <img src="uploads/1/3/3/9/133953938/2025-05-06-america-road-trip-175_orig.jpg" alt="America Road Trip" />
-      <div class="meta"><span class="tag">Travel · 2025</span><h3>America Road Trip</h3></div>
+  <section class="wrap" id="services">
+    <div class="sec-head">
+      <h2>About & Services</h2>
+      <span class="sans">來自台中日南的攝影師蔡詩妤 Sibyl Tsai</span>
     </div>
-    <div class="photo-card" data-cat="travel">
-      <img src="uploads/1/3/3/9/133953938/2025-06-07-jasper2-0-columbia-icefield-jasper-298_orig.jpg" alt="Columbia Icefield, Jasper" />
-      <div class="meta"><span class="tag">Travel · 2025</span><h3>Columbia Icefield, Jasper</h3></div>
+    <div class="two-col sans">
+      <div class="card"><h3>個人寫真 Portrait</h3><p>個人形象、生活與工作紀錄。</p></div>
+      <div class="card"><h3>日常寫真 Family</h3><p>全家福、寵物寫真與求婚紀錄。</p></div>
+      <div class="card"><h3>旅遊攝影 Travel</h3><p>個人、好友與旅途中的風景留影。</p></div>
+      <div class="card"><h3>紀實攝影 Documentary</h3><p>現場演出、活動、職人與在地故事。</p></div>
+      <div class="card"><h3>產品攝影 Commercial</h3><p>美食、商品、餐廳與品牌視覺。</p></div>
+      <div class="card"><h3>攝影周邊 Prints</h3><p>攝影集、明信片與裱褙印刷。</p></div>
     </div>
-    <div class="photo-card" data-cat="travel">
-      <img src="uploads/1/3/3/9/133953938/2025-03-15-south-america-peru-machu-picchu-74_orig.jpg" alt="Machu Picchu, Peru" />
-      <div class="meta"><span class="tag">Travel · 2025</span><h3>South America · Machu Picchu</h3></div>
-    </div>
-    <div class="photo-card" data-cat="travel">
-      <img src="uploads/1/3/3/9/133953938/2024-10-08-quebec-saint-annie-mountain-179_orig.jpg" alt="Quebec Saint-Anne Mountain" />
-      <div class="meta"><span class="tag">Travel · 2024</span><h3>Quebec · Saint-Anne Mountain</h3></div>
-    </div>
-    <div class="photo-card" data-cat="stage">
-      <img src="uploads/1/3/3/9/133953938/2025-12-26-blu-mush-taichung-legacy-15_orig.jpg" alt="Taichung Legacy Live" />
-      <div class="meta"><span class="tag">Stages · 2025</span><h3>Taichung Legacy Live</h3></div>
-    </div>
-    <div class="photo-card" data-cat="stage">
-      <img src="uploads/1/3/3/9/133953938/2025-12-21-pia-57_orig.jpg" alt="PiA Stage & Backstage" />
-      <div class="meta"><span class="tag">Stages · 2025</span><h3>Stage & Backstage</h3></div>
-    </div>
-    <div class="photo-card" data-cat="portrait">
-      <img src="uploads/1/3/3/9/133953938/2023-12-18-ft-44_orig.jpg" alt="Portrait Series" />
-      <div class="meta"><span class="tag">Portrait · 2023</span><h3>Taipei Portrait Series</h3></div>
-    </div>
-    <div class="photo-card" data-cat="portrait">
-      <img src="uploads/1/3/3/9/133953938/2023-03-03-67_orig.jpg" alt="Portrait 2023" />
-      <div class="meta"><span class="tag">Portrait · 2023</span><h3>Personal Portrait</h3></div>
-    </div>
-    <div class="photo-card" data-cat="event">
-      <img src="uploads/1/3/3/9/133953938/20191130-honda-49897085516-o_2.jpg" alt="HONDA第二屆車主大會師" />
-      <div class="meta"><span class="tag">Event · 2019</span><h3>HONDA第二屆車主大會師</h3></div>
-    </div>
-    <div class="photo-card" data-cat="landmark">
-      <img src="uploads/1/3/3/9/133953938/2022-06-18-144_orig.jpg" alt="地標與日常" />
-      <div class="meta"><span class="tag">Landmarks & Life</span><h3>艋舺龍山寺 / 北港朝天宮 / 消毒日常</h3></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="services">
-  <h2 class="sec-title">SERVICE 服務項目</h2>
-  <p class="sec-sub">商業合作與個人寫真預約</p>
-  <div class="service-grid">
-    <div class="service-card">
-      <h3>個人寫真攝影 Portrait</h3>
-      <span class="sub">個人形象 / 生活 / 工作紀錄</span>
-      <p>無論是每天一成不變的生活、有趣的小成就或是只是想單純記錄，你人生的每個片刻，都值得被好好對待與珍藏。</p>
+  <section class="wrap" id="videos">
+    <div class="sec-head">
+      <h2>Videos</h2>
+      <span class="sans">影像紀錄與訪談</span>
     </div>
-    <div class="service-card">
-      <h3>日常寫真 Family & Lifestyle</h3>
-      <span class="sub">全家福 / 寵物寫真 / 求婚紀錄</span>
-      <p>家庭、朋友、伴侶、寵物的日常互動，紀錄屬於你們相處最珍貴的那些時光。</p>
-    </div>
-    <div class="service-card">
-      <h3>旅遊攝影 Travel</h3>
-      <span class="sub">個人 / 好朋友 / 旅遊團</span>
-      <p>旅途最值得被留下的，是你在風景裡的樣子。在異國城市漫步、海邊吹風，或是在山裡靜靜徜徉，那些探索的時刻都是最需要好好被保存的你。</p>
-    </div>
-    <div class="service-card">
-      <h3>紀實攝影 Documentary</h3>
-      <span class="sub">新聞報導 / 演唱會 / 活動攝影</span>
-      <p>專注於現場真實、情緒與細節，透過影像呈現張力與當下的瞬間。捕捉職人手作、店家的幕前幕後，以及在地故事的真實樣貌。</p>
-    </div>
-    <div class="service-card">
-      <h3>產品攝影 Commercial</h3>
-      <span class="sub">美食 / 商品 / 餐廳 / 職人品牌</span>
-      <p>好看的照片，是產品與人之間的第一句問候。以光線、乾淨構圖呈現產品最真實的魅力。</p>
-    </div>
-    <div class="service-card">
-      <h3>攝影周邊 My Products</h3>
-      <span class="sub">攝影集 / 明信片 / 裱褙印刷</span>
-      <p>眼裡的光落在紙上、傳遞到你的手中，成為收藏的一部分。</p>
-    </div>
-  </div>
-</section>
-
-<section id="videos">
-  <h2 class="sec-title">VIDEO 影像紀錄</h2>
-  <p class="sec-sub">在地紀實、訪談與短片作品</p>
-  <div class="video-grid">
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/s-lzrECpxgU" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
+    <div class="two-col sans">
+      <div class="card">
+        <iframe src="https://www.youtube.com/embed/s-lzrECpxgU" allowfullscreen loading="lazy"></iframe>
         <h3>《日南如意車輪餅走過二十年》</h3>
-        <p>大甲日南唯一一家紅豆餅的心路歷程紀錄。</p>
       </div>
-    </div>
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/YXr2nutF2fs" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
+      <div class="card">
+        <iframe src="https://www.youtube.com/embed/YXr2nutF2fs" allowfullscreen loading="lazy"></iframe>
         <h3>《再見日南夜市！海線老牌夜市熄燈實錄》</h3>
-        <p>位於日南慈德宮前廣場的日南夜市在2022年底走到終點的社區紀錄。</p>
       </div>
-    </div>
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/K_1fIwSHTPs" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
-        <h3>《髮型設計師Ice劉雨彤十五年美髮生涯訪談錄》</h3>
-        <p>聊聊美髮業與設計師的養成之路。</p>
-      </div>
-    </div>
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/wPa8NA0RY2Y" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
-        <h3>《農村裡的LV－藺草茄芷袋》</h3>
-        <p>台南市後壁菁寮地區文化資產紀錄影片。</p>
-      </div>
-    </div>
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/5YtSyFFkk4g" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
+      <div class="card">
+        <iframe src="https://www.youtube.com/embed/5YtSyFFkk4g" allowfullscreen loading="lazy"></iframe>
         <h3>《獨步荒原》</h3>
-        <p>2017 臺南藝術大學藝術史學系實習成果展（導演/腳本/拍攝/剪輯：蔡詩妤）。</p>
       </div>
     </div>
-    <div class="video-card">
-      <iframe src="https://www.youtube.com/embed/K4ab6oulKg0" allowfullscreen loading="lazy"></iframe>
-      <div class="v-info">
-        <h3>《告白失敗》& 影像創作集</h3>
-        <p>導演：蔡詩妤｜編劇：蔡詩妤、林妍妏。</p>
-      </div>
+  </section>
+
+  <section class="wrap" id="stories">
+    <div class="sec-head">
+      <h2>Stories</h2>
+      <span class="sans">地方紀實與生活隨筆</span>
     </div>
-  </div>
-</section>
+    <div class="stories sans">
+      <article class="story">
+        <h3>《日南如意車輪餅走過二十年》</h3>
+        <p>大甲日南的如意車輪餅走過二十年歲月，用影像紀錄日南唯一一家紅豆餅的心路歷程。</p>
+      </article>
+      <article class="story">
+        <h3>《再見日南夜市！海線老牌夜市熄燈實錄》</h3>
+        <p>位於日南慈德宮前廣場的日南夜市在 2022 年底走到終點，凝聚小鎮的社區關懷與記憶。</p>
+      </article>
+    </div>
+  </section>
 
-<section id="stories">
-  <h2 class="sec-title">STORIES 地方紀實與生活隨筆</h2>
-  <p class="sec-sub">文字與影像之外的紀錄</p>
-  <div class="story-list">
-    <article class="story-card">
-      <h3>《日南如意車輪餅走過二十年，「我不只是賺到錢，我賺到我人生的價值、我自己有存在的意義！」》</h3>
-      <p class="excerpt">大甲日南的如意車輪餅走過二十年歲月，決定在十月底休息，用短短的影片紀錄這些年來日南唯一一家紅豆餅的心路歷程。老闆面對即將轉變的生活持樂觀態度，感謝顧客們這些年來的支持，未來期待用早餐的形式再跟大家見面。</p>
-    </article>
-
-    <article class="story-card">
-      <h3>《再見日南夜市！海線老牌夜市熄燈實錄，「很難過也很不捨，謝謝日南的鄉親這幾年的照顧！」》</h3>
-      <p class="excerpt">位於日南慈德宮前廣場的日南夜市在2022年底因被檢舉地目不符，在三庄媽的見證下走到終點。
-夜市結束那天，日南恢復當年熱鬧的樣子，大家都來送送這位陪伴他們長大的老朋友，跟觀光夜市比起來，日南夜市像是每個禮拜都獨有的社區關懷，互相關心、互相照顧更是凝聚這個小鎮的核心價值。</p>
-    </article>
-
-    <article class="story-card">
-      <h3>生活隨筆｜給老同學的一封道別</h3>
-      <p class="excerpt">那天下午我騎著車尋找好幾年沒去的地方，已經忘了路怎麼走，兜了幾圈冥冥之中還是找對了方向，停在一間黏滿整排葫蘆的紅色圍牆外面，看到印象中的水泥水池以及鐵皮屋頂、門邊還看得到殘存的春聯痕跡……</p>
-      <details>
-        <summary>閱讀全文</summary>
-        <p class="excerpt" style="margin-top:12px;">上次來的時候，他們一家人開心的在門口迎接，還跟我們有說有笑。她帶我參觀她們家，最後我們在房間內聊了許多班上同學的事情……
-「謝謝妳又特地跑來。」這次別過之後，沒有熱情的送客，沒有依依不捨，更沒有伴手禮，反倒是每個人心裡都還有一場葬禮，沒有預定好的出殯時間。</p>
-      </details>
-    </article>
-
-    <article class="story-card">
-      <h3>生活隨筆｜「奶奶，火來了，快跑。」</h3>
-      <p class="excerpt">那天跟平常一樣起床，家族群組的最後一行，舅舅寫著：「各位親愛的親戚，媽媽剛剛過世了，對不起大家」。從第一則病危通知，到我打開訊息的那刻，也才不過兩個小時……</p>
-      <details>
-        <summary>閱讀全文</summary>
-        <p class="excerpt" style="margin-top:12px;">最後一天公祭時，我們坐著小巴捧著奶奶的靈位，跟著靈車準備到火葬場，好希望這趟路越遠越好，好希望這樣就可以不用道別，也許就還能聽到她坐在客廳椅子上等我走進門，熱情的喊我一聲「蔡小姐！」。
-「奶奶，火來了，快跑。」火燒盡之後，靈魂就自由了。</p>
-      </details>
-    </article>
-  </div>
-</section>
-
-<footer id="contact">
-  <div>
-    <strong>蔡詩妤 Sibyl Tsai</strong> · It’s a website about life & photography.
-  </div>
-  <div class="social-links">
-    <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a>
+  <footer class="sans">
+    <div>Sibyl Tsai Photography · <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a></div>
     <a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.flickr.com/photos/128370249@N05/" target="_blank" rel="noopener">Flickr</a>
-    <a href="https://www.youtube.com/playlist?list=PLxwZ1GXDTYP-P4YxJ38vZK4vnSzNsBcmS" target="_blank" rel="noopener">YouTube</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" alt="" />
   </div>
-</footer>
 
-<script>
-  function filterWorks(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.photo-card').forEach(card => {
-      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  <script>
+    const photos = [
+      { cat: "portrait", src: "images/portrait-1.jpg", label: "PORTRAIT 01" },
+      { cat: "portrait", src: "images/portrait-2.jpg", label: "PORTRAIT 02" },
+      { cat: "portrait", src: "images/portrait-3.jpg", label: "PORTRAIT 03" },
+      { cat: "stage", src: "images/stage-1.jpg", label: "STAGES 01" },
+      { cat: "stage", src: "images/stage-2.jpg", label: "STAGES 02" },
+      { cat: "stage", src: "images/stage-3.jpg", label: "STAGES 03" },
+      { cat: "travel", src: "images/travel-1.jpg", label: "TRAVEL 01" },
+      { cat: "travel", src: "images/travel-2.jpg", label: "TRAVEL 02" },
+      { cat: "travel", src: "images/travel-3.jpg", label: "TRAVEL 03" }
+    ];
+
+    const grid = document.getElementById("photoGrid");
+    function render(cat) {
+      grid.innerHTML = "";
+      photos.filter(p => cat === "all" || p.cat === cat).forEach(p => {
+        const box = document.createElement("div");
+        box.className = "tile";
+        const img = document.createElement("img");
+        img.src = p.src;
+        img.alt = p.label;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.remove();
+          const ph = document.createElement("div");
+          ph.className = "placeholder sans";
+          ph.textContent = p.label + "\n（待上傳）";
+          box.appendChild(ph);
+        };
+        box.appendChild(img);
+        box.onclick = () => {
+          if (img.isConnected) {
+            document.getElementById("lightboxImg").src = p.src;
+            document.getElementById("lightbox").classList.add("open");
+          }
+        };
+        grid.appendChild(box);
+      });
+    }
+
+    function setCat(cat) {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      render(cat);
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => setCat(btn.dataset.cat));
     });
-  }
-</script>
-
+    render("all");
+  </script>
 </body>
 </html>
