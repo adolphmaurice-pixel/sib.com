@@ -1,0 +1,354 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-Hant"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;蔡詩妤 Sibyl Tsai — Photography &amp; Visual Storytelling&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #fafafa;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--surface: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text: #1f1f1f;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #6e6e6e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border: #e6e6e6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent: #111111;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.75;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a { color: inherit; text-decoration: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky; top: 0; z-index: 50;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.92);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-inner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1180px; margin: 0 auto; padding: 18px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.06em; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand span { font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.92rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav a:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1180px; margin: 0 auto; padding: 72px 24px 56px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero .tagline { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero .bio { max-width: 720px; font-size: 0.98rem; color: #333; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero .bio-en { max-width: 720px; font-size: 0.9rem; color: var(--muted); margin-top: 12px; font-style: italic; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>section { max-width: 1180px; margin: 0 auto; padding: 64px 24px; border-bottom: 1px solid var(--border); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sec-title { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sec-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 32px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Portfolio Filter &amp; Grid */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 16px; border: 1px solid var(--border); background: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px; font-size: 0.85rem; cursor: pointer; transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.gallery-grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.photo-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.photo-card img {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%; height: 220px; object-fit: cover; display: block; background: #eee;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.photo-card .meta { padding: 14px 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.photo-card .tag { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.photo-card h3 { font-size: 1rem; margin-top: 4px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Services */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.service-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.service-card h3 { font-size: 1.1rem; margin-bottom: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.service-card .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.service-card p { font-size: 0.94rem; color: #333; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Videos */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-card .v-info { padding: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-card h3 { font-size: 1rem; margin-bottom: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.video-card p { font-size: 0.88rem; color: var(--muted); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Blog / Stories */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.story-list { display: grid; gap: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.story-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.story-card h3 { font-size: 1.18rem; margin-bottom: 12px; line-height: 1.5; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.story-card .excerpt { font-size: 0.95rem; color: #333; white-space: pre-line; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>details summary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #111;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1180px; margin: 0 auto; padding: 48px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem; color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.social-links { display: flex; gap: 18px; flex-wrap: wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.social-links a { text-decoration: underline; text-underline-offset: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="nav-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#" class="brand"&gt;蔡詩妤 &lt;span&gt;Sibyl Tsai&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#works"&gt;WORKS 作品集&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#services"&gt;SERVICE 服務項目&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#videos"&gt;VIDEO 影像紀錄&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#stories"&gt;STORIES 紀實與隨筆&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#contact"&gt;CONTACT 聯絡&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;「影像是你在我眼裡的樣子。」&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="tagline"&gt;Photography · Documentary · Travel · Portrait&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="bio"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>來自台中日南，那個出去玩會被說很會拍照的攝影師，心思細膩、高度敏感，對探索自我跟世界很感興趣，人生願望是看熊抓鮭魚。</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="bio-en"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>From a countryside called Rinan in Taiwan — the friend known for “taking good photos.” Sensitive, observant, always exploring the self. Just a quiet soul who dreams of watching bears catch salmon.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="works"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="sec-title"&gt;WORKS 攝影作品集&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="sec-sub"&gt;涵蓋旅遊、人像、舞台演出、地標紀實與日常風景（請將 Weebly 匯出的 uploads 資料夾放置於同層目錄以顯示照片）&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="filters"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn active" onclick="filterWorks('all', this)"&gt;全部 ALL&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn" onclick="filterWorks('travel', this)"&gt;旅遊 TRAVEL&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn" onclick="filterWorks('stage', this)"&gt;舞台 STAGES&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn" onclick="filterWorks('portrait', this)"&gt;人像 PORTRAIT&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn" onclick="filterWorks('event', this)"&gt;活動 EVENT&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="filter-btn" onclick="filterWorks('landmark', this)"&gt;地標 &amp; 生活&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="gallery-grid" id="gallery"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="travel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2025-05-06-america-road-trip-175_orig.jpg" alt="America Road Trip" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Travel · 2025&lt;/span&gt;&lt;h3&gt;America Road Trip&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="travel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2025-06-07-jasper2-0-columbia-icefield-jasper-298_orig.jpg" alt="Columbia Icefield, Jasper" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Travel · 2025&lt;/span&gt;&lt;h3&gt;Columbia Icefield, Jasper&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="travel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2025-03-15-south-america-peru-machu-picchu-74_orig.jpg" alt="Machu Picchu, Peru" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Travel · 2025&lt;/span&gt;&lt;h3&gt;South America · Machu Picchu&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="travel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2024-10-08-quebec-saint-annie-mountain-179_orig.jpg" alt="Quebec Saint-Anne Mountain" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Travel · 2024&lt;/span&gt;&lt;h3&gt;Quebec · Saint-Anne Mountain&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="stage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2025-12-26-blu-mush-taichung-legacy-15_orig.jpg" alt="Taichung Legacy Live" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Stages · 2025&lt;/span&gt;&lt;h3&gt;Taichung Legacy Live&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="stage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2025-12-21-pia-57_orig.jpg" alt="PiA Stage &amp; Backstage" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Stages · 2025&lt;/span&gt;&lt;h3&gt;Stage &amp; Backstage&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="portrait"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2023-12-18-ft-44_orig.jpg" alt="Portrait Series" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Portrait · 2023&lt;/span&gt;&lt;h3&gt;Taipei Portrait Series&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="portrait"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2023-03-03-67_orig.jpg" alt="Portrait 2023" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Portrait · 2023&lt;/span&gt;&lt;h3&gt;Personal Portrait&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="event"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/20191130-honda-49897085516-o_2.jpg" alt="HONDA第二屆車主大會師" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Event · 2019&lt;/span&gt;&lt;h3&gt;HONDA第二屆車主大會師&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photo-card" data-cat="landmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="uploads/1/3/3/9/133953938/2022-06-18-144_orig.jpg" alt="地標與日常" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;&lt;span class="tag"&gt;Landmarks &amp; Life&lt;/span&gt;&lt;h3&gt;艋舺龍山寺 / 北港朝天宮 / 消毒日常&lt;/h3&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="services"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="sec-title"&gt;SERVICE 服務項目&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="sec-sub"&gt;商業合作與個人寫真預約&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="service-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;個人寫真攝影 Portrait&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;個人形象 / 生活 / 工作紀錄&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;無論是每天一成不變的生活、有趣的小成就或是只是想單純記錄，你人生的每個片刻，都值得被好好對待與珍藏。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;日常寫真 Family &amp; Lifestyle&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;全家福 / 寵物寫真 / 求婚紀錄&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;家庭、朋友、伴侶、寵物的日常互動，紀錄屬於你們相處最珍貴的那些時光。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;旅遊攝影 Travel&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;個人 / 好朋友 / 旅遊團&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;旅途最值得被留下的，是你在風景裡的樣子。在異國城市漫步、海邊吹風，或是在山裡靜靜徜徉，那些探索的時刻都是最需要好好被保存的你。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;紀實攝影 Documentary&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;新聞報導 / 演唱會 / 活動攝影&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;專注於現場真實、情緒與細節，透過影像呈現張力與當下的瞬間。捕捉職人手作、店家的幕前幕後，以及在地故事的真實樣貌。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;產品攝影 Commercial&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;美食 / 商品 / 餐廳 / 職人品牌&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;好看的照片，是產品與人之間的第一句問候。以光線、乾淨構圖呈現產品最真實的魅力。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="service-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;攝影周邊 My Products&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="sub"&gt;攝影集 / 明信片 / 裱褙印刷&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;眼裡的光落在紙上、傳遞到你的手中，成為收藏的一部分。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="videos"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="sec-title"&gt;VIDEO 影像紀錄&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="sec-sub"&gt;在地紀實、訪談與短片作品&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="video-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/s-lzrECpxgU" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《日南如意車輪餅走過二十年》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;大甲日南唯一一家紅豆餅的心路歷程紀錄。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/YXr2nutF2fs" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《再見日南夜市！海線老牌夜市熄燈實錄》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;位於日南慈德宮前廣場的日南夜市在2022年底走到終點的社區紀錄。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/K_1fIwSHTPs" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《髮型設計師Ice劉雨彤十五年美髮生涯訪談錄》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;聊聊美髮業與設計師的養成之路。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/wPa8NA0RY2Y" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《農村裡的LV－藺草茄芷袋》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;台南市後壁菁寮地區文化資產紀錄影片。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/5YtSyFFkk4g" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《獨步荒原》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;2017 臺南藝術大學藝術史學系實習成果展（導演/腳本/拍攝/剪輯：蔡詩妤）。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;iframe src="https://www.youtube.com/embed/K4ab6oulKg0" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="v-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;《告白失敗》&amp; 影像創作集&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;導演：蔡詩妤｜編劇：蔡詩妤、林妍妏。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="stories"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2 class="sec-title"&gt;STORIES 地方紀實與生活隨筆&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="sec-sub"&gt;文字與影像之外的紀錄&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="story-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;article class="story-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;《日南如意車輪餅走過二十年，「我不只是賺到錢，我賺到我人生的價值、我自己有存在的意義！」》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="excerpt"&gt;大甲日南的如意車輪餅走過二十年歲月，決定在十月底休息，用短短的影片紀錄這些年來日南唯一一家紅豆餅的心路歷程。老闆面對即將轉變的生活持樂觀態度，感謝顧客們這些年來的支持，未來期待用早餐的形式再跟大家見面。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;article class="story-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;《再見日南夜市！海線老牌夜市熄燈實錄，「很難過也很不捨，謝謝日南的鄉親這幾年的照顧！」》&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="excerpt"&gt;位於日南慈德宮前廣場的日南夜市在2022年底因被檢舉地目不符，在三庄媽的見證下走到終點。</p>
+<p class="p1">夜市結束那天，日南恢復當年熱鬧的樣子，大家都來送送這位陪伴他們長大的老朋友，跟觀光夜市比起來，日南夜市像是每個禮拜都獨有的社區關懷，互相關心、互相照顧更是凝聚這個小鎮的核心價值。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;article class="story-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;生活隨筆｜給老同學的一封道別&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="excerpt"&gt;那天下午我騎著車尋找好幾年沒去的地方，已經忘了路怎麼走，兜了幾圈冥冥之中還是找對了方向，停在一間黏滿整排葫蘆的紅色圍牆外面，看到印象中的水泥水池以及鐵皮屋頂、門邊還看得到殘存的春聯痕跡……&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;閱讀全文&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="excerpt" style="margin-top:12px;"&gt;上次來的時候，他們一家人開心的在門口迎接，還跟我們有說有笑。她帶我參觀她們家，最後我們在房間內聊了許多班上同學的事情……</p>
+<p class="p1">「謝謝妳又特地跑來。」這次別過之後，沒有熱情的送客，沒有依依不捨，更沒有伴手禮，反倒是每個人心裡都還有一場葬禮，沒有預定好的出殯時間。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/article&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;article class="story-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;生活隨筆｜「奶奶，火來了，快跑。」&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="excerpt"&gt;那天跟平常一樣起床，家族群組的最後一行，舅舅寫著：「各位親愛的親戚，媽媽剛剛過世了，對不起大家」。從第一則病危通知，到我打開訊息的那刻，也才不過兩個小時……&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;閱讀全文&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="excerpt" style="margin-top:12px;"&gt;最後一天公祭時，我們坐著小巴捧著奶奶的靈位，跟著靈車準備到火葬場，好希望這趟路越遠越好，好希望這樣就可以不用道別，也許就還能聽到她坐在客廳椅子上等我走進門，熱情的喊我一聲「蔡小姐！」。</p>
+<p class="p1">「奶奶，火來了，快跑。」火燒盡之後，靈魂就自由了。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer id="contact"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;strong&gt;蔡詩妤 Sibyl Tsai&lt;/strong&gt; · It’s a website about life &amp; photography.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="social-links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="mailto:t.shihyu@gmail.com"&gt;t.shihyu@gmail.com&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener"&gt;Instagram&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.flickr.com/photos/128370249@N05/" target="_blank" rel="noopener"&gt;Flickr&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.youtube.com/playlist?list=PLxwZ1GXDTYP-P4YxJ38vZK4vnSzNsBcmS" target="_blank" rel="noopener"&gt;YouTube&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function filterWorks(cat, btn) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.filter-btn').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.photo-card').forEach(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
