@@ -4,8 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIBYL TSAI PHOTOGRAPHY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
+      --header-bg: #2C2926;
       --bg: #ffffff;
       --paper: #f6f5f2;
       --ink: #161616;
@@ -20,326 +27,43 @@
       color: var(--ink);
       line-height: 1.7;
     }
-    .sans {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
-    }
     a { color: inherit; text-decoration: none; }
 
     /* Header */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      color: #ffffff;
     }
     .nav {
-      max-width: 1240px; margin: 0 auto; padding: 18px 28px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .brand { font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; }
-    nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.82rem; letter-spacing: 0.16em; }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--ink); }
-
-    /* Hero */
-    .hero {
-      position: relative; min-height: 76vh;
-      display: grid; place-items: center; text-align: center;
-      background: #0c1821 center/cover no-repeat;
-      color: #fff; padding: 80px 24px;
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffffff;
     }
-    .hero::after {
-      content: ""; position: inset 0; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.28), rgba(0,0,0,0.52));
+    nav {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
     }
-    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 3.1rem); font-weight: 400; letter-spacing: 0.12em; margin-bottom: 14px; }
-    .hero p { font-size: 0.95rem; letter-spacing: 0.18em; opacity: 0.9; }
-
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 84px 28px; border-bottom: 1px solid var(--line); }
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
-    .sec-head h2 { font-size: 1.4rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
-    .sec-head span { font-size: 0.88rem; color: var(--muted); }
-
-    /* Works Banners */
-    .banners { display: grid; gap: 18px; }
-    .banner {
-      position: relative; height: 240px; background: var(--paper); overflow: hidden;
-      display: grid; place-items: center; border: 1px solid var(--line);
+    nav a {
+      color: rgba(255, 255, 255, 0.88);
+      transition: opacity 0.2s ease;
     }
-    .banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
-    .banner-label {
-      position: relative; z-index: 1; padding: 12px 28px;
-      border: 1px solid rgba(255,255,255,0.85); color: #fff;
-      background: rgba(0,0,0,0.35); letter-spacing: 0.24em; font-size: 0.95rem;
-    }
-
-    /* Filter & 3-col Grid */
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .tab {
-      padding: 8px 18px; border: 1px solid var(--line); background: #fff;
-      font-size: 0.78rem; letter-spacing: 0.16em; cursor: pointer;
-    }
-    .tab.active, .tab:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .tile {
-      position: relative; aspect-ratio: 1 / 1; background: var(--paper);
-      overflow: hidden; cursor: pointer; border: 1px solid var(--line);
-    }
-    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tile .placeholder {
-      width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
-      padding: 16px; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.12em;
-    }
-
-    /* Prints */
-    .prints-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-    .book { border: 1px solid var(--line); background: var(--paper); padding: 20px; }
-    .book-cover { aspect-ratio: 4 / 3; background: #e8e5de; display: grid; place-items: center; margin-bottom: 16px; color: var(--muted); font-size: 0.85rem; }
-    .book h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 6px; }
-    .book .price { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
-    .btn {
-      display: inline-block; padding: 9px 18px; border: 1px solid var(--ink);
-      font-size: 0.78rem; letter-spacing: 0.16em; background: transparent; cursor: pointer;
-    }
-    .btn:hover { background: var(--ink); color: #fff; }
-
-    /* Services / Videos / Stories */
-    .two-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card { border: 1px solid var(--line); padding: 24px; background: #fff; }
-    .card h3 { font-size: 1.02rem; margin-bottom: 6px; }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-    iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-bottom: 14px; background: #111; }
-    .stories { display: grid; gap: 18px; }
-    .story { border: 1px solid var(--line); padding: 26px; background: var(--paper); }
-    .story h3 { font-size: 1.08rem; margin-bottom: 10px; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-      display: none; place-items: center; z-index: 100; padding: 24px;
-    }
-    .lightbox.open { display: grid; }
-    .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
-
-    footer {
-      max-width: 1240px; margin: 0 auto; padding: 44px 28px;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      font-size: 0.85rem; color: var(--muted);
-    }
-
-    @media (max-width: 900px) {
-      .grid-3, .prints-grid, .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .grid-3, .prints-grid, .two-col { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="sans">
-    <div class="nav">
-      <a href="#top" class="brand">Sibyl Tsai Photography</a>
-      <nav>
-        <a href="#works">WORKS</a>
-        <a href="#gallery">PORTRAIT / STAGES / TRAVEL</a>
-        <a href="#prints">PRINTS</a>
-        <a href="#services">ABOUT & SERVICE</a>
-        <a href="#videos">VIDEO</a>
-        <a href="#stories">STORIES</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <h1>「影像是你在我眼裡的樣子。」</h1>
-      <p class="sans">PHOTOGRAPHY · DOCUMENTARY · PORTRAIT · STAGES · TRAVEL</p>
-    </div>
-  </section>
-
-  <section class="wrap" id="works">
-    <div class="sec-head">
-      <h2>Works</h2>
-      <span class="sans">精選系列入口</span>
-    </div>
-    <div class="banners sans">
-      <a class="banner" href="#gallery" onclick="setCat('travel')">
-        <img src="images/works-travel.jpg" alt="Travel" onerror="this.style.display='none'" />
-        <div class="banner-label">TRAVEL</div>
-      </a>
-      <div class="banner">
-        <div class="banner-label" style="color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,0.75)">SPACE (COMING SOON)</div>
-      </div>
-      <a class="banner" href="#gallery" onclick="setCat('portrait')">
-        <img src="images/works-portrait.jpg" alt="Portrait" onerror="this.style.display='none'" />
-        <div class="banner-label">PORTRAIT</div>
-      </a>
-      <a class="banner" href="#gallery" onclick="setCat('stage')">
-        <img src="images/works-stage.jpg" alt="Stage" onerror="this.style.display='none'" />
-        <div class="banner-label">STAGE</div>
-      </a>
-      <a class="banner" href="#prints">
-        <img src="images/works-prints.jpg" alt="Prints" onerror="this.style.display='none'" />
-        <div class="banner-label">PRINTS</div>
-      </a>
-    </div>
-  </section>
-
-  <section class="wrap" id="gallery">
-    <div class="sec-head">
-      <h2>Gallery</h2>
-      <span class="sans">將照片放進 GitHub 的 <code>images/</code> 資料夾即可顯示</span>
-    </div>
-    <div class="tabs sans">
-      <button class="tab active" data-cat="all">ALL</button>
-      <button class="tab" data-cat="portrait">PORTRAIT</button>
-      <button class="tab" data-cat="stage">STAGES</button>
-      <button class="tab" data-cat="travel">TRAVEL</button>
-    </div>
-    <div class="grid-3" id="photoGrid"></div>
-  </section>
-
-  <section class="wrap" id="prints">
-    <div class="sec-head">
-      <h2>The Andes Prints</h2>
-      <span class="sans">攝影集與印刷品</span>
-    </div>
-    <div class="prints-grid sans">
-      <article class="book">
-        <div class="book-cover">THE ANDES Vol.1 Chile</div>
-        <h3>The Andes Vol.1 Chile</h3>
-        <div class="price">$1,400.00</div>
-        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.1%20Chile">INQUIRE / ORDER</a>
-      </article>
-      <article class="book">
-        <div class="book-cover">THE ANDES Vol.2 Bolivia</div>
-        <h3>The Andes Vol.2 Bolivia</h3>
-        <div class="price">$1,400.00</div>
-        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.2%20Bolivia">INQUIRE / ORDER</a>
-      </article>
-      <article class="book">
-        <div class="book-cover">THE ANDES Vol.3 Peru</div>
-        <h3>The Andes Vol.3 Peru</h3>
-        <div class="price">$1,400.00</div>
-        <a class="btn" href="mailto:t.shihyu@gmail.com?subject=預約購買%20The%20Andes%20Vol.3%20Peru">INQUIRE / ORDER</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap" id="services">
-    <div class="sec-head">
-      <h2>About & Services</h2>
-      <span class="sans">來自台中日南的攝影師蔡詩妤 Sibyl Tsai</span>
-    </div>
-    <div class="two-col sans">
-      <div class="card"><h3>個人寫真 Portrait</h3><p>個人形象、生活與工作紀錄。</p></div>
-      <div class="card"><h3>日常寫真 Family</h3><p>全家福、寵物寫真與求婚紀錄。</p></div>
-      <div class="card"><h3>旅遊攝影 Travel</h3><p>個人、好友與旅途中的風景留影。</p></div>
-      <div class="card"><h3>紀實攝影 Documentary</h3><p>現場演出、活動、職人與在地故事。</p></div>
-      <div class="card"><h3>產品攝影 Commercial</h3><p>美食、商品、餐廳與品牌視覺。</p></div>
-      <div class="card"><h3>攝影周邊 Prints</h3><p>攝影集、明信片與裱褙印刷。</p></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="videos">
-    <div class="sec-head">
-      <h2>Videos</h2>
-      <span class="sans">影像紀錄與訪談</span>
-    </div>
-    <div class="two-col sans">
-      <div class="card">
-        <iframe src="https://www.youtube.com/embed/s-lzrECpxgU" allowfullscreen loading="lazy"></iframe>
-        <h3>《日南如意車輪餅走過二十年》</h3>
-      </div>
-      <div class="card">
-        <iframe src="https://www.youtube.com/embed/YXr2nutF2fs" allowfullscreen loading="lazy"></iframe>
-        <h3>《再見日南夜市！海線老牌夜市熄燈實錄》</h3>
-      </div>
-      <div class="card">
-        <iframe src="https://www.youtube.com/embed/5YtSyFFkk4g" allowfullscreen loading="lazy"></iframe>
-        <h3>《獨步荒原》</h3>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="stories">
-    <div class="sec-head">
-      <h2>Stories</h2>
-      <span class="sans">地方紀實與生活隨筆</span>
-    </div>
-    <div class="stories sans">
-      <article class="story">
-        <h3>《日南如意車輪餅走過二十年》</h3>
-        <p>大甲日南的如意車輪餅走過二十年歲月，用影像紀錄日南唯一一家紅豆餅的心路歷程。</p>
-      </article>
-      <article class="story">
-        <h3>《再見日南夜市！海線老牌夜市熄燈實錄》</h3>
-        <p>位於日南慈德宮前廣場的日南夜市在 2022 年底走到終點，凝聚小鎮的社區關懷與記憶。</p>
-      </article>
-    </div>
-  </section>
-
-  <footer class="sans">
-    <div>Sibyl Tsai Photography · <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a></div>
-    <a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener">Instagram</a>
-  </footer>
-
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" alt="" />
-  </div>
-
-  <script>
-    const photos = [
-      { cat: "portrait", src: "images/portrait-1.jpg", label: "PORTRAIT 01" },
-      { cat: "portrait", src: "images/portrait-2.jpg", label: "PORTRAIT 02" },
-      { cat: "portrait", src: "images/portrait-3.jpg", label: "PORTRAIT 03" },
-      { cat: "stage", src: "images/stage-1.jpg", label: "STAGES 01" },
-      { cat: "stage", src: "images/stage-2.jpg", label: "STAGES 02" },
-      { cat: "stage", src: "images/stage-3.jpg", label: "STAGES 03" },
-      { cat: "travel", src: "images/travel-1.jpg", label: "TRAVEL 01" },
-      { cat: "travel", src: "images/travel-2.jpg", label: "TRAVEL 02" },
-      { cat: "travel", src: "images/travel-3.jpg", label: "TRAVEL 03" }
-    ];
-
-    const grid = document.getElementById("photoGrid");
-    function render(cat) {
-      grid.innerHTML = "";
-      photos.filter(p => cat === "all" || p.cat === cat).forEach(p => {
-        const box = document.createElement("div");
-        box.className = "tile";
-        const img = document.createElement("img");
-        img.src = p.src;
-        img.alt = p.label;
-        img.loading = "lazy";
-        img.onerror = () => {
-          img.remove();
-          const ph = document.createElement("div");
-          ph.className = "placeholder sans";
-          ph.textContent = p.label + "\n（待上傳）";
-          box.appendChild(ph);
-        };
-        box.appendChild(img);
-        box.onclick = () => {
-          if (img.isConnected) {
-            document.getElementById("lightboxImg").src = p.src;
-            document.getElementById("lightbox").classList.add("open");
-          }
-        };
-        grid.appendChild(box);
-      });
-    }
-
-    function setCat(cat) {
-      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-      render(cat);
-    }
-
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => setCat(btn.dataset.cat));
-    });
-    render("all");
-  </script>
-</body>
-</html>
