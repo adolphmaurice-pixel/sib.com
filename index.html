@@ -40,7 +40,7 @@
     .nav {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 28px;
+      padding: 18px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -48,28 +48,110 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
       font-size: 1.15rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: #ffffff;
+      padding: 6px 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .brand:hover {
+      background: #ffffff;
+      color: var(--header-bg);
     }
     nav {
       display: flex;
-      gap: 32px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      font-family: "Cormorant Garamond", serif;
+    }
+
+    /* Hover-flip bilingual nav item */
+    .nav-link {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      padding: 6px 16px;
       font-size: 0.92rem;
       letter-spacing: 0.18em;
-    }
-    nav a {
-      color: rgba(255, 255, 255, 0.88);
-      transition: opacity 0.2s ease;
-    }
-    nav a:hover {
       color: #ffffff;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+    .nav-link .en,
+    .nav-link .zh {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+    .nav-link .zh {
+      opacity: 0;
+      font-family: "Noto Serif TC", serif;
+      letter-spacing: 0.14em;
+    }
+    .nav-item:hover > .nav-link,
+    .nav-item:focus-within > .nav-link,
+    .nav-link:hover {
+      background: #ffffff;
+      color: var(--header-bg);
+    }
+    .nav-item:hover > .nav-link .en,
+    .nav-item:focus-within > .nav-link .en,
+    .nav-link:hover .en {
+      opacity: 0;
+    }
+    .nav-item:hover > .nav-link .zh,
+    .nav-item:focus-within > .nav-link .zh,
+    .nav-link:hover .zh {
       opacity: 1;
+    }
+
+    /* Dropdown */
+    .nav-item {
+      position: relative;
+    }
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--header-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 60;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .dropdown a span:last-child {
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .dropdown a:hover {
+      background: #ffffff;
+      color: var(--header-bg);
     }
 
     /* Hero */
@@ -108,11 +190,6 @@
       border-bottom: 1px solid var(--line);
     }
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
       margin-bottom: 36px;
     }
     .sec-head h2 {
@@ -121,11 +198,6 @@
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-    }
-    .sec-head span {
-      font-family: "Noto Serif TC", serif;
-      font-size: 0.92rem;
-      color: var(--muted);
     }
 
     /* Works Banners */
@@ -138,6 +210,7 @@
       display: grid;
       place-items: center;
       border: 1px solid var(--line);
+      scroll-margin-top: 90px;
     }
     .banner img {
       position: absolute;
@@ -161,6 +234,7 @@
     }
 
     /* Prints */
+    #prints { scroll-margin-top: 90px; }
     .prints-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -210,6 +284,7 @@
     }
 
     /* Services */
+    #services { scroll-margin-top: 90px; }
     .two-col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -257,38 +332,58 @@
   <header>
     <div class="nav">
       <a href="#top" class="brand">Sibyl Tsai Photography</a>
-      <nav>
-        <a href="#top">HOME</a>
-        <a href="#works">WORKS</a>
-        <a href="#services">ABOUT</a>
+      <nav aria-label="Primary">
+        <div class="nav-item">
+          <a href="#top" class="nav-link">
+            <span class="en">HOME</span>
+            <span class="zh">首頁</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="#works" class="nav-link">
+            <span class="en">WORK</span>
+            <span class="zh">作品</span>
+          </a>
+          <div class="dropdown" role="menu">
+            <a href="#work-travel"><span>TRAVEL</span><span>旅遊</span></a>
+            <a href="#work-portrait"><span>PORTRAIT</span><span>人物寫真</span></a>
+            <a href="#work-stage"><span>STAGE</span><span>舞台</span></a>
+            <a href="#prints"><span>PRINTS</span><span>周邊商品</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#services" class="nav-link">
+            <span class="en">ABOUT</span>
+            <span class="zh">關於我</span>
+          </a>
+        </div>
       </nav>
     </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-inner">
-      <h1>「影像是你在我眼裡的樣子。」</h1>
+      <h1>影像是你在我眼裡的樣子</h1>
     </div>
   </section>
 
   <section class="wrap" id="works">
     <div class="sec-head">
       <h2>Works</h2>
-      <span>精選系列入口</span>
     </div>
     <div class="banners">
-      <div class="banner">
+      <div class="banner" id="work-travel">
         <img src="images/works-travel.jpg" alt="Travel" onerror="this.style.display='none'" />
         <div class="banner-label">TRAVEL</div>
       </div>
-      <div class="banner">
+      <div class="banner" id="work-space">
         <div class="banner-label" style="color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,0.8)">SPACE (COMING SOON)</div>
       </div>
-      <div class="banner">
+      <div class="banner" id="work-portrait">
         <img src="images/works-portrait.jpg" alt="Portrait" onerror="this.style.display='none'" />
         <div class="banner-label">PORTRAIT</div>
       </div>
-      <div class="banner">
+      <div class="banner" id="work-stage">
         <img src="images/works-stage.jpg" alt="Stage" onerror="this.style.display='none'" />
         <div class="banner-label">STAGE</div>
       </div>
@@ -302,7 +397,6 @@
   <section class="wrap" id="prints">
     <div class="sec-head">
       <h2>The Andes Prints</h2>
-      <span>攝影集與印刷品</span>
     </div>
     <div class="prints-grid">
       <article class="book">
@@ -329,7 +423,6 @@
   <section class="wrap" id="services">
     <div class="sec-head">
       <h2>About &amp; Services</h2>
-      <span>來自台中日南的攝影師蔡詩妤 Sibyl Tsai</span>
     </div>
     <div class="two-col">
       <div class="card"><h3>個人寫真 Portrait</h3><p>個人形象、生活與工作紀錄。</p></div>
