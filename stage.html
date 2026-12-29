@@ -1,1 +1,314 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAGES — SIBYL TSAI PHOTOGRAPHY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --header-bg: #2C2926;
+      --paper: #f6f5f2;
+      --ink: #161616;
+      --muted: #6b6b68;
+      --line: #e5e3de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      background: #ffffff;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      color: #ffffff;
+    }
+    .nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffffff;
+      padding: 6px 8px;
+    }
+    nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: inline-grid;
+      place-items: center;
+      padding: 6px 16px;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      color: #ffffff;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-link .en, .nav-link .zh {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+    .nav-link .zh { opacity: 0; font-family: "Noto Serif TC", serif; }
+    .nav-item:hover > .nav-link, .nav-item:focus-within > .nav-link {
+      background: #ffffff;
+      color: var(--header-bg);
+    }
+    .nav-item:hover > .nav-link .en, .nav-item:focus-within > .nav-link .en { opacity: 0; }
+    .nav-item:hover > .nav-link .zh, .nav-item:focus-within > .nav-link .zh { opacity: 1; }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--header-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 60;
+    }
+    .nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+    }
+    .dropdown a:hover { background: #ffffff; color: var(--header-bg); }
+
+    /* Stage hero banner */
+    .stage-hero {
+      position: relative;
+      height: 320px;
+      background: #141414 url("images/works-stage.jpg") center/cover no-repeat;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+    }
+    .stage-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+    }
+    .stage-hero h1 {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+    }
+
+    /* Sub bar */
+    .page-head {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 28px 28px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .back-link {
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+    }
+    .back-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* Photo grid */
+    .gallery {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px 80px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .tile:hover img { transform: scale(1.03); }
+    .ph {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.92);
+      display: none;
+      place-items: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      background: #111;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      padding: 8px 16px;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand">Sibyl Tsai Photography</a>
+      <nav aria-label="Primary">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link"><span class="en">HOME</span><span class="zh">首頁</span></a>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#work" class="nav-link"><span class="en">WORK</span><span class="zh">作品</span></a>
+          <div class="dropdown" role="menu">
+            <a href="travel.html"><span>TRAVEL</span><span>旅遊</span></a>
+            <a href="portrait.html"><span>PORTRAIT</span><span>人物寫真</span></a>
+            <a href="stage.html"><span>STAGE</span><span>舞台</span></a>
+            <a href="prints.html"><span>PRINTS</span><span>周邊商品</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="stage-hero">
+    <h1>STAGES</h1>
+  </section>
+
+  <div class="page-head">
+    <a href="index.html#work" class="back-link">← BACK TO HOME</a>
+  </div>
+
+  <main class="gallery" id="stageGallery"></main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">CLOSE</button>
+    <img id="lightboxImg" src="" alt="Stage preview" />
+  </div>
+
+  <footer>
+    <div>Sibyl Tsai Photography · <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a></div>
+    <a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script>
+    // 對應 PDF 舞台攝影圖庫檔名（images/stage-1.jpg ~ images/stage-24.jpg）
+    const totalPhotos = 24;
+    const gallery = document.getElementById("stageGallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    for (let i = 1; i <= totalPhotos; i++) {
+      const src = `images/stage-${i}.jpg`;
+      const tile = document.createElement("div");
+      tile.className = "tile";
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Stage ${i}`;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.remove();
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.textContent = `STAGE ${String(i).padStart(2, "0")}`;
+        tile.appendChild(ph);
+      };
+      tile.onclick = () => {
+        lightboxImg.src = src;
+        lightbox.classList.add("open");
+      };
+
+      tile.appendChild(img);
+      gallery.appendChild(tile);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+  </script>
+</body>
+</html>
