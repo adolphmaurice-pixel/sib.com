@@ -173,4 +173,121 @@
       padding: 24px;
       z-index: 100;
     }
-    .lightbox.open { display: grid;
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      background: #111;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      padding: 8px 16px;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand">Sibyl Tsai Photography</a>
+      <nav aria-label="Primary">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link"><span class="en">HOME</span><span class="zh">首頁</span></a>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#work" class="nav-link"><span class="en">WORK</span><span class="zh">作品</span></a>
+          <div class="dropdown" role="menu">
+            <a href="travel.html"><span>TRAVEL</span><span>旅遊</span></a>
+            <a href="portrait.html"><span>PORTRAIT</span><span>人物寫真</span></a>
+            <a href="stage.html"><span>STAGE</span><span>舞台</span></a>
+            <a href="prints.html"><span>PRINTS</span><span>周邊商品</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <h1>TRAVEL</h1>
+    <a href="index.html#work" class="back-link">← BACK TO HOME</a>
+  </div>
+
+  <main class="gallery" id="travelGallery"></main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">CLOSE</button>
+    <img id="lightboxImg" src="" alt="Travel preview" />
+  </div>
+
+  <footer>
+    <div>Sibyl Tsai Photography · <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a></div>
+    <a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script>
+    // 對應 PDF 旅拍圖庫檔名（images/travel-1.jpg ~ images/travel-24.jpg）
+    const totalPhotos = 24;
+    const gallery = document.getElementById("travelGallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    for (let i = 1; i <= totalPhotos; i++) {
+      const src = `images/travel-${i}.jpg`;
+      const tile = document.createElement("div");
+      tile.className = "tile";
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Travel ${i}`;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.remove();
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.textContent = `TRAVEL ${String(i).padStart(2, "0")}`;
+        tile.appendChild(ph);
+      };
+      tile.onclick = () => {
+        lightboxImg.src = src;
+        lightbox.classList.add("open");
+      };
+
+      tile.appendChild(img);
+      gallery.appendChild(tile);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+  </script>
+</body>
+</html>
