@@ -26,7 +26,7 @@
       line-height: 1.7;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
+    button, input, textarea { font-family: inherit; }
 
     /* Header */
     header {
@@ -53,12 +53,7 @@
       color: #ffffff;
       padding: 6px 8px;
     }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .nav-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .nav-item { position: relative; }
     .nav-link {
@@ -70,16 +65,9 @@
       color: #ffffff;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .nav-link .en, .nav-link .zh {
-      grid-area: 1 / 1;
-      white-space: nowrap;
-      transition: opacity 0.18s ease;
-    }
+    .nav-link .en, .nav-link .zh { grid-area: 1 / 1; white-space: nowrap; transition: opacity 0.18s ease; }
     .nav-link .zh { opacity: 0; font-family: "Noto Serif TC", serif; }
-    .nav-item:hover > .nav-link, .nav-item:focus-within > .nav-link {
-      background: #ffffff;
-      color: var(--header-bg);
-    }
+    .nav-item:hover > .nav-link, .nav-item:focus-within > .nav-link { background: #ffffff; color: var(--header-bg); }
     .nav-item:hover > .nav-link .en, .nav-item:focus-within > .nav-link .en { opacity: 0; }
     .nav-item:hover > .nav-link .zh, .nav-item:focus-within > .nav-link .zh { opacity: 1; }
 
@@ -97,11 +85,7 @@
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
       z-index: 60;
     }
-    .nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
+    .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
     .dropdown a {
       display: flex;
       justify-content: space-between;
@@ -135,15 +119,10 @@
       gap: 12px;
     }
     .page-head h1 { font-size: 2rem; font-weight: 500; letter-spacing: 0.24em; }
-    .back-link {
-      font-size: 0.88rem;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      border-bottom: 1px solid transparent;
-    }
-    .back-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .back-link { font-size: 0.88rem; letter-spacing: 0.16em; color: var(--muted); }
+    .back-link:hover { color: var(--ink); }
 
-    /* Product detail matching PDF */
+    /* Product detail */
     .product-detail {
       max-width: 1240px;
       margin: 0 auto;
@@ -164,11 +143,7 @@
       place-items: center;
     }
     .main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .thumb {
       aspect-ratio: 1 / 1;
       background: var(--paper);
@@ -180,30 +155,11 @@
     .thumb.active { border-color: var(--ink); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .detail-panel { padding-top: 8px; }
-    .detail-panel h2 { font-size: 1.9rem; font-weight: 500; margin-bottom: 10px; }
-    .detail-price { font-size: 1.35rem; color: var(--ink); margin-bottom: 24px; }
-    .qty-label {
-      display: block;
-      font-family: "Noto Serif TC", serif;
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--ink);
-      margin-bottom: 20px;
-    }
-    .qty-box button {
-      width: 38px;
-      height: 40px;
-      border: 0;
-      background: transparent;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
+    .detail-panel h2 { font-size: 1.9rem; font-weight: 500; margin-bottom: 8px; }
+    .detail-price { font-size: 1.35rem; margin-bottom: 22px; }
+    .qty-label { display: block; font-family: "Noto Serif TC", serif; font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--ink); margin-bottom: 20px; }
+    .qty-box button { width: 38px; height: 40px; border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; }
     .qty-box input {
       width: 56px;
       height: 40px;
@@ -226,28 +182,28 @@
       font-size: 0.95rem;
       letter-spacing: 0.14em;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .add-btn:hover { background: transparent; color: var(--ink); }
-    .added-note {
-      margin-top: 10px;
-      min-height: 22px;
-      font-family: "Noto Serif TC", serif;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .added-note { margin-top: 10px; min-height: 22px; font-family: "Noto Serif TC", serif; font-size: 0.88rem; color: var(--muted); }
 
-    /* Series cards */
-    .series-wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 56px 28px 80px;
+    /* Catalog & filter */
+    .series-wrap { max-width: 1240px; margin: 0 auto; padding: 52px 28px 80px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
     }
-    .series-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
     }
+    .series-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .card {
       border: 1px solid var(--line);
       background: var(--paper);
@@ -255,17 +211,10 @@
       display: flex;
       flex-direction: column;
     }
-    .card-cover {
-      aspect-ratio: 4 / 3;
-      background: #e8e5de;
-      margin-bottom: 14px;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
+    .card-cover { aspect-ratio: 4 / 3; background: #e8e5de; margin-bottom: 14px; overflow: hidden; display: grid; place-items: center; }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card h3 { font-size: 1.12rem; font-weight: 500; margin-bottom: 4px; }
-    .card .price { font-size: 0.98rem; color: var(--muted); margin-bottom: 14px; }
+    .card h3 { font-size: 1.08rem; font-weight: 500; margin-bottom: 4px; }
+    .card .price { font-size: 0.96rem; color: var(--muted); margin-bottom: 14px; }
     .card-actions { display: flex; gap: 10px; margin-top: auto; }
     .btn-outline {
       flex: 1;
@@ -279,7 +228,7 @@
     }
     .btn-outline:hover { background: var(--ink); color: #fff; }
 
-    /* Slide-over Cart Drawer */
+    /* Cart Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -290,13 +239,13 @@
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(420px, 100vw);
+      width: min(440px, 100vw);
       height: 100%;
       background: #ffffff;
       padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       overflow: auto;
     }
     .drawer-head {
@@ -307,45 +256,34 @@
       border-bottom: 1px solid var(--line);
     }
     .drawer-head h2 { font-family: "Noto Serif TC", serif; font-size: 1.15rem; font-weight: 500; }
-    .close-drawer {
-      border: 1px solid var(--ink);
-      background: transparent;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
+    .close-drawer { border: 1px solid var(--ink); background: transparent; padding: 4px 10px; cursor: pointer; }
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
-    .cart-item-title { font-size: 1rem; font-weight: 500; }
-    .cart-item-sub { font-size: 0.88rem; color: var(--muted); }
+    .cart-item-title { font-size: 0.98rem; font-weight: 500; }
+    .cart-item-sub { font-size: 0.86rem; color: var(--muted); }
     .cart-controls { display: flex; align-items: center; gap: 6px; }
-    .cart-controls button {
-      width: 26px;
-      height: 26px;
-      border: 1px solid var(--ink);
-      background: transparent;
-      cursor: pointer;
+    .cart-controls button { width: 26px; height: 26px; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
+
+    .buyer-form { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+    .buyer-form label { font-family: "Noto Serif TC", serif; font-size: 0.86rem; color: var(--muted); }
+    .buyer-form input, .buyer-form textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      background: var(--paper);
     }
-    .drawer-footer {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .subtotal-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-    }
+
+    .drawer-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .subtotal-row { display: flex; justify-content: space-between; font-size: 1.15rem; margin-bottom: 12px; }
     .checkout-btn {
       width: 100%;
-      display: block;
-      text-align: center;
       padding: 12px 18px;
       background: var(--ink);
       color: #ffffff;
@@ -353,7 +291,19 @@
       font-family: "Noto Serif TC", serif;
       letter-spacing: 0.12em;
       cursor: pointer;
+      margin-bottom: 8px;
     }
+    .copy-btn {
+      width: 100%;
+      padding: 10px 18px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .form-msg { margin-top: 8px; min-height: 20px; font-family: "Noto Serif TC", serif; font-size: 0.85rem; color: var(--muted); }
 
     footer {
       max-width: 1240px;
@@ -379,9 +329,7 @@
       <a href="index.html" class="brand">Sibyl Tsai Photography</a>
       <div class="nav-right">
         <nav aria-label="Primary">
-          <div class="nav-item">
-            <a href="index.html" class="nav-link"><span class="en">HOME</span><span class="zh">首頁</span></a>
-          </div>
+          <div class="nav-item"><a href="index.html" class="nav-link"><span class="en">HOME</span><span class="zh">首頁</span></a></div>
           <div class="nav-item">
             <a href="index.html#work" class="nav-link"><span class="en">WORK</span><span class="zh">作品</span></a>
             <div class="dropdown" role="menu">
@@ -391,13 +339,9 @@
               <a href="prints.html"><span>PRINTS</span><span>周邊商品</span></a>
             </div>
           </div>
-          <div class="nav-item">
-            <a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a>
-          </div>
+          <div class="nav-item"><a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a></div>
         </nav>
-        <button class="cart-toggle" type="button" onclick="toggleCart(true)">
-          CART (<span id="cartCount">0</span>)
-        </button>
+        <button class="cart-toggle" type="button" onclick="toggleCart(true)">CART (<span id="cartCount">0</span>)</button>
       </div>
     </div>
   </header>
@@ -430,6 +374,11 @@
   </section>
 
   <section class="series-wrap">
+    <div class="filter-bar" role="tablist">
+      <button class="filter-btn active" type="button" data-filter="all" onclick="setFilter('all', this)">ALL</button>
+      <button class="filter-btn" type="button" data-filter="books" onclick="setFilter('books', this)">BOOKS</button>
+      <button class="filter-btn" type="button" data-filter="postcards" onclick="setFilter('postcards', this)">POSTCARDS</button>
+    </div>
     <div class="series-grid" id="seriesGrid"></div>
   </section>
 
@@ -439,13 +388,26 @@
         <h2>購物車</h2>
         <button class="close-drawer" type="button" onclick="toggleCart(false)">CLOSE</button>
       </div>
+
       <div id="cartItems"></div>
+
+      <div class="buyer-form">
+        <label for="buyerName">姓名 / 稱呼（必填）</label>
+        <input id="buyerName" type="text" placeholder="例如：王小明" />
+        <label for="buyerEmail">回覆用 Email（必填）</label>
+        <input id="buyerEmail" type="email" placeholder="name@example.com" />
+        <label for="buyerNote">取貨方式 / 備註（選填，可填 IG 帳號或寄送地址）</label>
+        <textarea id="buyerNote" rows="2" placeholder="例如：7-11 門市或 IG @帳號"></textarea>
+      </div>
+
       <div class="drawer-footer">
         <div class="subtotal-row">
           <span>小計</span>
           <strong id="cartSubtotal">$0.00</strong>
         </div>
-        <button class="checkout-btn" type="button" onclick="checkoutByEmail()">送出預訂詢問</button>
+        <button class="checkout-btn" type="button" onclick="checkoutByEmail()">送出預訂詢問（寄信）</button>
+        <button class="copy-btn" type="button" onclick="copyOrderSummary()">複製訂單明細（可貼至 IG / Line）</button>
+        <div class="form-msg" id="formMsg"></div>
       </div>
     </aside>
   </div>
@@ -456,45 +418,56 @@
   </footer>
 
   <script>
+    const postcardItems = Array.from({ length: 12 }, (_, idx) => {
+      const n = String(idx + 1).padStart(2, "0");
+      return {
+        id: `postcard-${n}`,
+        category: "postcards",
+        title: `Postcard #${n}`,
+        price: 80,
+        cover: `images/postcard-${n}.jpg`,
+        gallery: [`images/postcard-${n}.jpg`, "images/postcard-set.jpg"]
+      };
+    });
+
     const products = [
       {
         id: "andes-vol1",
+        category: "books",
         title: "The Andes Vol.1 Chile",
         price: 1400,
         cover: "images/prints-vol1.jpg",
-        gallery: [
-          "images/prints-vol1.jpg",
-          "images/prints-vol1-2.jpg",
-          "images/prints-vol1-3.jpg",
-          "images/prints-vol1-4.jpg",
-          "images/prints-vol1-5.jpg"
-        ]
+        gallery: ["images/prints-vol1.jpg", "images/prints-vol1-2.jpg", "images/prints-vol1-3.jpg", "images/prints-vol1-4.jpg", "images/prints-vol1-5.jpg"]
       },
       {
         id: "andes-vol2",
+        category: "books",
         title: "The Andes Vol.2 Bolivia",
         price: 1400,
         cover: "images/prints-vol2.jpg",
-        gallery: [
-          "images/prints-vol2.jpg",
-          "images/prints-vol1-2.jpg",
-          "images/prints-vol1-4.jpg"
-        ]
+        gallery: ["images/prints-vol2.jpg", "images/prints-vol1-2.jpg", "images/prints-vol1-4.jpg"]
       },
       {
         id: "andes-vol3",
+        category: "books",
         title: "The Andes Vol.3 Peru",
         price: 1400,
         cover: "images/prints-vol3.jpg",
-        gallery: [
-          "images/prints-vol3.jpg",
-          "images/prints-vol1-4.jpg",
-          "images/prints-vol1-5.jpg"
-        ]
-      }
+        gallery: ["images/prints-vol3.jpg", "images/prints-vol1-4.jpg", "images/prints-vol1-5.jpg"]
+      },
+      {
+        id: "postcard-set-12",
+        category: "postcards",
+        title: "Postcard Set 明信片組（12入）",
+        price: 780,
+        cover: "images/postcard-set.jpg",
+        gallery: ["images/postcard-set.jpg", "images/postcard-01.jpg", "images/postcard-02.jpg"]
+      },
+      ...postcardItems
     ];
 
     let activeProduct = products[0];
+    let currentFilter = "all";
     let cart = JSON.parse(localStorage.getItem("sibyl_cart") || "[]");
 
     const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -532,11 +505,12 @@
 
     function changeQty(delta) {
       const input = document.getElementById("qtyInput");
-      const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
-      input.value = next;
+      input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
     }
 
-    function addToCart(product, qty) {
+    function addToCart(id, qty) {
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
       const existing = cart.find((item) => item.id === product.id);
       if (existing) existing.qty += qty;
       else cart.push({ id: product.id, title: product.title, price: product.price, qty });
@@ -545,7 +519,7 @@
 
     function addCurrentToCart() {
       const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
-      addToCart(activeProduct, qty);
+      addToCart(activeProduct.id, qty);
       document.getElementById("addedNote").textContent = `已加入 ${activeProduct.title} × ${qty}`;
     }
 
@@ -585,19 +559,72 @@
 
     function toggleCart(open) {
       document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("formMsg").textContent = "";
+    }
+
+    function buildOrderText() {
+      const name = document.getElementById("buyerName").value.trim();
+      const email = document.getElementById("buyerEmail").value.trim();
+      const note = document.getElementById("buyerNote").value.trim();
+      const lines = cart.map((i) => `- ${i.title} x ${i.qty} (${fmt(i.price * i.qty)})`).join("\n");
+      const subtotal = fmt(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
+      return [
+        `姓名：${name || "未填寫"}`,
+        `Email：${email || "未填寫"}`,
+        `備註：${note || "無"}`,
+        "",
+        "訂購明細：",
+        lines,
+        "",
+        `小計：${subtotal}`
+      ].join("\n");
+    }
+
+    function validateBuyer() {
+      const msgEl = document.getElementById("formMsg");
+      if (!cart.length) {
+        msgEl.textContent = "請先加入至少一項商品。";
+        return false;
+      }
+      const name = document.getElementById("buyerName").value.trim();
+      const email = document.getElementById("buyerEmail").value.trim();
+      if (!name || !email) {
+        msgEl.textContent = "請填寫姓名與回覆用 Email，方便確認是哪位顧客。";
+        return false;
+      }
+      msgEl.textContent = "";
+      return true;
     }
 
     function checkoutByEmail() {
-      if (!cart.length) return;
-      const lines = cart.map((i) => `- ${i.title} x ${i.qty} (${fmt(i.price * i.qty)})`).join("\n");
-      const subtotal = fmt(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
-      const body = encodeURIComponent(`你好，我想預約購買以下攝影集：\n\n${lines}\n\n小計：${subtotal}`);
-      window.location.href = `mailto:t.shihyu@gmail.com?subject=${encodeURIComponent("Prints 預約購買清單")}&body=${body}`;
+      if (!validateBuyer()) return;
+      const body = encodeURIComponent(buildOrderText());
+      const subject = encodeURIComponent("Prints 預約購買清單");
+      window.location.href = `mailto:t.shihyu@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    async function copyOrderSummary() {
+      if (!validateBuyer()) return;
+      const text = buildOrderText();
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("formMsg").textContent = "已複製明細，可直接貼至 IG 小盒子或 Line。";
+      } catch {
+        document.getElementById("formMsg").textContent = "複製失敗，請手動選取或改用寄信。";
+      }
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSeries();
     }
 
     function renderSeries() {
       const grid = document.getElementById("seriesGrid");
-      grid.innerHTML = products.map((p) => `
+      const list = currentFilter === "all" ? products : products.filter((p) => p.category === currentFilter);
+      grid.innerHTML = list.map((p) => `
         <article class="card">
           <div class="card-cover">
             <img src="${p.cover}" alt="${p.title}" onerror="this.style.opacity='0.2'" />
@@ -606,7 +633,7 @@
           <div class="price">${fmt(p.price)}</div>
           <div class="card-actions">
             <button class="btn-outline" type="button" onclick="selectProduct('${p.id}')">View</button>
-            <button class="btn-outline" type="button" onclick="addToCart(products.find(x=>x.id==='${p.id}'), 1); toggleCart(true);">Add</button>
+            <button class="btn-outline" type="button" onclick="addToCart('${p.id}', 1); toggleCart(true);">Add</button>
           </div>
         </article>
       `).join("");
