@@ -26,7 +26,7 @@
       line-height: 1.7;
     }
     a { color: inherit; text-decoration: none; }
-    button, input, textarea { font-family: inherit; }
+    button, input { font-family: inherit; }
 
     /* Header */
     header {
@@ -107,12 +107,12 @@
     }
     .cart-toggle:hover, .cart-toggle.active { background: #ffffff; color: var(--header-bg); }
 
-    /* Compact Cart Menu Popover (non-blocking) */
+    /* Compact Cart Menu Popover */
     .cart-menu {
       position: fixed;
       top: 72px;
       right: 28px;
-      width: min(370px, calc(100vw - 32px));
+      width: min(350px, calc(100vw - 32px));
       max-height: calc(100vh - 96px);
       overflow: auto;
       background: #ffffff;
@@ -120,17 +120,19 @@
       border: 1px solid var(--header-bg);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
       padding: 18px;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
       z-index: 120;
     }
-    .cart-menu.open { display: flex; }
+    .cart-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
     .cart-menu-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     .cart-menu-head h2 { font-family: "Noto Serif TC", serif; font-size: 1rem; font-weight: 500; }
@@ -142,7 +144,7 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 210px; overflow: auto; }
+    .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow: auto; }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -161,43 +163,36 @@
       background: transparent;
       cursor: pointer;
     }
-    .buyer-form { display: flex; flex-direction: column; gap: 7px; }
-    .buyer-form label { font-family: "Noto Serif TC", serif; font-size: 0.8rem; color: var(--muted); }
-    .buyer-form input, .buyer-form textarea {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      font-size: 0.86rem;
-      background: var(--paper);
-    }
     .subtotal-row {
       display: flex;
       justify-content: space-between;
-      font-size: 1.05rem;
-      padding-top: 8px;
+      font-size: 1.08rem;
+      padding: 12px 0 14px;
+      margin-top: 4px;
       border-top: 1px solid var(--line);
     }
-    .checkout-btn {
+    .view-cart-btn {
       width: 100%;
+      display: block;
+      text-align: center;
       padding: 10px 14px;
       background: var(--ink);
       color: #ffffff;
       border: 1px solid var(--ink);
       font-family: "Noto Serif TC", serif;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .copy-btn {
-      width: 100%;
-      padding: 8px 14px;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--ink);
+    .view-cart-btn:hover { background: transparent; color: var(--ink); }
+    .cart-status {
+      margin-top: 8px;
+      min-height: 18px;
       font-family: "Noto Serif TC", serif;
-      font-size: 0.84rem;
-      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
-    .form-msg { min-height: 18px; font-family: "Noto Serif TC", serif; font-size: 0.8rem; color: var(--muted); }
 
     /* Page head & Top Filter */
     .page-head {
@@ -238,18 +233,32 @@
       color: #ffffff;
     }
 
-    /* Product detail (hidden until View is clicked) */
+    /* Smooth collapsible Product Detail */
+    .detail-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s ease,
+                  margin-bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      scroll-margin-top: 96px;
+    }
+    .detail-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 40px;
+    }
+    .detail-collapse-inner { overflow: hidden; }
     .product-detail {
-      display: none;
+      display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 40px;
       align-items: start;
       padding: 28px;
-      margin-bottom: 40px;
       border: 1px solid var(--line);
       background: var(--paper);
     }
-    .product-detail.open { display: grid; }
     .main-photo {
       aspect-ratio: 4 / 3;
       background: #e8e5de;
@@ -272,23 +281,13 @@
     .thumb.active { border-color: var(--ink); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .detail-panel h2 { font-size: 1.75rem; font-weight: 500; margin-bottom: 8px; }
-    .collapse-btn {
-      padding: 5px 12px;
-      border: 1px solid var(--ink);
-      background: transparent;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      cursor: pointer;
-      white-space: nowrap;
-    }
     .detail-price { font-size: 1.3rem; margin-bottom: 20px; }
     .qty-label { display: block; font-family: "Noto Serif TC", serif; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
     .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: #fff; margin-bottom: 18px; }
-    .qty-box button { width: 36px; height: 38px; border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; }
+    .qty-box button { width: 38px; height: 38px; border: 0; background: transparent; font-size: 1.15rem; cursor: pointer; }
     .qty-box input {
-      width: 54px;
+      width: 56px;
       height: 38px;
       border: 0;
       border-left: 1px solid var(--line);
@@ -296,6 +295,12 @@
       text-align: center;
       font-size: 1rem;
       background: #fff;
+      -moz-appearance: textfield;
+    }
+    .qty-box input::-webkit-outer-spin-button,
+    .qty-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     .add-btn {
       width: 100%;
@@ -321,6 +326,7 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
+      scroll-margin-top: 104px;
     }
     .card-cover { aspect-ratio: 4 / 3; background: #e8e5de; margin-bottom: 14px; overflow: hidden; display: grid; place-items: center; }
     .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -336,8 +342,9 @@
       font-size: 0.82rem;
       letter-spacing: 0.14em;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .btn-outline:hover { background: var(--ink); color: #fff; }
+    .btn-outline:hover, .btn-outline.active { background: var(--ink); color: #fff; }
 
     footer {
       max-width: 1240px;
@@ -353,7 +360,7 @@
     }
 
     @media (max-width: 900px) {
-      .product-detail.open, .series-grid { grid-template-columns: 1fr; }
+      .product-detail, .series-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -388,21 +395,12 @@
       <button class="close-menu" type="button" onclick="toggleCartMenu(false)">收合</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="buyer-form">
-      <label for="buyerName">姓名 / 稱呼（必填）</label>
-      <input id="buyerName" type="text" placeholder="例如：王小明" />
-      <label for="buyerEmail">回覆用 Email（必填）</label>
-      <input id="buyerEmail" type="email" placeholder="name@example.com" />
-      <label for="buyerNote">取貨方式 / 備註（選填）</label>
-      <textarea id="buyerNote" rows="2" placeholder="IG 帳號或寄送備註"></textarea>
-    </div>
     <div class="subtotal-row">
-      <span>小計</span>
+      <span>總計</span>
       <strong id="cartSubtotal">$0.00</strong>
     </div>
-    <button class="checkout-btn" type="button" onclick="checkoutByEmail()">送出預訂詢問（寄信）</button>
-    <button class="copy-btn" type="button" onclick="copyOrderSummary()">複製訂單明細</button>
-    <div class="form-msg" id="formMsg"></div>
+    <button class="view-cart-btn" type="button" onclick="viewCartAction()">檢視購物車</button>
+    <div class="cart-status" id="cartStatus"></div>
   </aside>
 
   <div class="page-head">
@@ -417,27 +415,28 @@
       <button class="filter-btn" type="button" data-filter="postcards" onclick="setFilter('postcards', this)">POSTCARDS</button>
     </div>
 
-    <section class="product-detail" id="productDetail" aria-label="Product detail">
-      <div>
-        <div class="main-photo">
-          <img id="mainImg" src="images/prints-vol1.jpg" alt="The Andes Vol.1 Chile" onerror="this.style.opacity='0.25'" />
+    <section class="detail-collapse" id="detailCollapse" aria-label="Product detail">
+      <div class="detail-collapse-inner">
+        <div class="product-detail">
+          <div>
+            <div class="main-photo">
+              <img id="mainImg" src="images/prints-vol1.jpg" alt="The Andes Vol.1 Chile" onerror="this.style.opacity='0.25'" />
+            </div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="detail-panel">
+            <h2 id="detailTitle">The Andes Vol.1 Chile</h2>
+            <div class="detail-price" id="detailPrice">$1,400.00</div>
+            <label class="qty-label" for="qtyInput">數量</label>
+            <div class="qty-box">
+              <button type="button" onclick="changeQty(-1)" aria-label="減少數量">−</button>
+              <input id="qtyInput" type="text" inputmode="numeric" value="1" oninput="sanitizeQtyInput(this)" />
+              <button type="button" onclick="changeQty(1)" aria-label="增加數量">+</button>
+            </div>
+            <button class="add-btn" type="button" onclick="addCurrentToCart()">新增至購物車</button>
+            <div class="added-note" id="addedNote"></div>
+          </div>
         </div>
-        <div class="thumbs" id="thumbs"></div>
-      </div>
-      <div class="detail-panel">
-        <div class="detail-top">
-          <h2 id="detailTitle">The Andes Vol.1 Chile</h2>
-          <button class="collapse-btn" type="button" onclick="closeDetail()">HIDE</button>
-        </div>
-        <div class="detail-price" id="detailPrice">$1,400.00</div>
-        <label class="qty-label" for="qtyInput">數量</label>
-        <div class="qty-box">
-          <button type="button" onclick="changeQty(-1)" aria-label="減少數量">−</button>
-          <input id="qtyInput" type="number" min="1" value="1" />
-          <button type="button" onclick="changeQty(1)" aria-label="增加數量">+</button>
-        </div>
-        <button class="add-btn" type="button" onclick="addCurrentToCart()">新增至購物車</button>
-        <div class="added-note" id="addedNote"></div>
       </div>
     </section>
 
@@ -491,7 +490,7 @@
         id: "postcard-set-12",
         category: "postcards",
         title: "Postcard Set 明信片組（12入）",
-        price: 700,
+        price: 660,
         cover: "images/postcard-set.jpg",
         gallery: ["images/postcard-set.jpg", "images/postcard-01.jpg", "images/postcard-02.jpg"]
       },
@@ -499,27 +498,52 @@
     ];
 
     let activeProduct = products[0];
+    let lastViewedId = null;
     let currentFilter = "all";
     let cart = JSON.parse(localStorage.getItem("sibyl_cart") || "[]");
 
     const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function openDetail(id) {
+    function updateViewButtons() {
+      const isOpen = document.getElementById("detailCollapse").classList.contains("open");
+      document.querySelectorAll("[data-view-id]").forEach((btn) => {
+        const isCurrent = isOpen && btn.dataset.viewId === lastViewedId;
+        btn.textContent = isCurrent ? "HIDE" : "View";
+        btn.classList.toggle("active", isCurrent);
+      });
+    }
+
+    function handleViewToggle(id) {
+      const collapse = document.getElementById("detailCollapse");
+      const isOpen = collapse.classList.contains("open");
+
+      if (isOpen && lastViewedId === id) {
+        collapse.classList.remove("open");
+        lastViewedId = null;
+        updateViewButtons();
+        const card = document.getElementById(`card-${id}`);
+        if (card) {
+          setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+        }
+        return;
+      }
+
       const found = products.find((p) => p.id === id);
       if (!found) return;
       activeProduct = found;
+      lastViewedId = id;
+
       document.getElementById("detailTitle").textContent = found.title;
       document.getElementById("detailPrice").textContent = fmt(found.price);
       document.getElementById("qtyInput").value = 1;
       document.getElementById("addedNote").textContent = "";
       renderThumbs(found.gallery[0]);
-      const panel = document.getElementById("productDetail");
-      panel.classList.add("open");
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
 
-    function closeDetail() {
-      document.getElementById("productDetail").classList.remove("open");
+      collapse.classList.add("open");
+      updateViewButtons();
+      requestAnimationFrame(() => {
+        collapse.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
 
     function renderThumbs(activeSrc) {
@@ -542,9 +566,15 @@
       });
     }
 
+    function sanitizeQtyInput(input) {
+      const digits = input.value.replace(/\D/g, "");
+      input.value = digits === "" ? "" : String(Math.max(1, parseInt(digits, 10)));
+    }
+
     function changeQty(delta) {
       const input = document.getElementById("qtyInput");
-      input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      const current = parseInt(input.value, 10) || 1;
+      input.value = String(Math.max(1, current + delta));
     }
 
     function addToCart(id, qty) {
@@ -557,7 +587,9 @@
     }
 
     function addCurrentToCart() {
-      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
+      const input = document.getElementById("qtyInput");
+      const qty = Math.max(1, parseInt(input.value, 10) || 1);
+      input.value = String(qty);
       addToCart(activeProduct.id, qty);
       document.getElementById("addedNote").textContent = `已加入 ${activeProduct.title} × ${qty}`;
       toggleCartMenu(true);
@@ -603,59 +635,16 @@
       const next = typeof forceOpen === "boolean" ? forceOpen : !menu.classList.contains("open");
       menu.classList.toggle("open", next);
       btn.classList.toggle("active", next);
-      document.getElementById("formMsg").textContent = "";
+      document.getElementById("cartStatus").textContent = "";
     }
 
-    function buildOrderText() {
-      const name = document.getElementById("buyerName").value.trim();
-      const email = document.getElementById("buyerEmail").value.trim();
-      const note = document.getElementById("buyerNote").value.trim();
-      const lines = cart.map((i) => `- ${i.title} x ${i.qty} (${fmt(i.price * i.qty)})`).join("\n");
-      const subtotal = fmt(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
-      return [
-        `姓名：${name || "未填寫"}`,
-        `Email：${email || "未填寫"}`,
-        `備註：${note || "無"}`,
-        "",
-        "訂購明細：",
-        lines,
-        "",
-        `小計：${subtotal}`
-      ].join("\n");
-    }
-
-    function validateBuyer() {
-      const msgEl = document.getElementById("formMsg");
+    function viewCartAction() {
+      const status = document.getElementById("cartStatus");
       if (!cart.length) {
-        msgEl.textContent = "請先加入至少一項商品。";
-        return false;
+        status.textContent = "購物車目前沒有品項。";
+        return;
       }
-      const name = document.getElementById("buyerName").value.trim();
-      const email = document.getElementById("buyerEmail").value.trim();
-      if (!name || !email) {
-        msgEl.textContent = "請填寫姓名與回覆用 Email。";
-        return false;
-      }
-      msgEl.textContent = "";
-      return true;
-    }
-
-    function checkoutByEmail() {
-      if (!validateBuyer()) return;
-      const body = encodeURIComponent(buildOrderText());
-      const subject = encodeURIComponent("Prints 預約購買清單");
-      window.location.href = `mailto:t.shihyu@gmail.com?subject=${subject}&body=${body}`;
-    }
-
-    async function copyOrderSummary() {
-      if (!validateBuyer()) return;
-      const text = buildOrderText();
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("formMsg").textContent = "已複製明細，可直接貼至 IG 小盒子或 Line。";
-      } catch {
-        document.getElementById("formMsg").textContent = "複製失敗，請改用寄信。";
-      }
+      status.textContent = "已保留購物車內容，結帳頁面將於後續版本加入。";
     }
 
     function setFilter(filter, btn) {
@@ -669,18 +658,19 @@
       const grid = document.getElementById("seriesGrid");
       const list = currentFilter === "all" ? products : products.filter((p) => p.category === currentFilter);
       grid.innerHTML = list.map((p) => `
-        <article class="card">
+        <article class="card" id="card-${p.id}">
           <div class="card-cover">
             <img src="${p.cover}" alt="${p.title}" onerror="this.style.opacity='0.2'" />
           </div>
           <h3>${p.title}</h3>
           <div class="price">${fmt(p.price)}</div>
           <div class="card-actions">
-            <button class="btn-outline" type="button" onclick="openDetail('${p.id}')">View</button>
+            <button class="btn-outline" data-view-id="${p.id}" type="button" onclick="handleViewToggle('${p.id}')">View</button>
             <button class="btn-outline" type="button" onclick="addToCart('${p.id}', 1); toggleCartMenu(true);">Add</button>
           </div>
         </article>
       `).join("");
+      updateViewButtons();
     }
 
     renderSeries();
