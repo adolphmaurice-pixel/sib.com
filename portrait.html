@@ -105,29 +105,29 @@
     }
     .dropdown a:hover { background: #ffffff; color: var(--header-bg); }
 
-    /* Page title bar */
-    .page-head {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 56px 28px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
+    /* Portrait hero banner */
+    .portrait-hero {
+      position: relative;
+      height: 320px;
+      background: #141414 url("images/works-portrait.jpg") center/cover no-repeat;
+      display: grid;
+      place-items: center;
+      margin-bottom: 40px;
     }
-    .page-head h1 {
-      font-size: 2rem;
-      font-weight: 500;
-      letter-spacing: 0.24em;
+    .portrait-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
     }
-    .back-link {
-      font-size: 0.88rem;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      border-bottom: 1px solid transparent;
+    .portrait-hero h1 {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
     }
-    .back-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
     /* Photo grid */
     .gallery {
@@ -235,10 +235,9 @@
     </div>
   </header>
 
-  <div class="page-head">
+  <section class="portrait-hero">
     <h1>PORTRAIT</h1>
-    <a href="index.html#work" class="back-link">← BACK TO HOME</a>
-  </div>
+  </section>
 
   <main class="gallery" id="portraitGallery"></main>
 
