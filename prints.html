@@ -128,23 +128,12 @@
     }
     .cart-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
     .cart-menu-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     .cart-menu-head h2 { font-family: "Noto Serif TC", serif; font-size: 1rem; font-weight: 500; }
-    .close-menu {
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      padding: 2px 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow: auto; }
+    .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow: auto; }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -281,7 +270,18 @@
     .thumb.active { border-color: var(--ink); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .detail-panel h2 { font-size: 1.75rem; font-weight: 500; margin-bottom: 8px; }
+    .hide-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hide-btn:hover { background: var(--ink); color: #ffffff; }
     .detail-price { font-size: 1.3rem; margin-bottom: 20px; }
     .qty-label { display: block; font-family: "Noto Serif TC", serif; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
     .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: #fff; margin-bottom: 18px; }
@@ -382,7 +382,7 @@
           </div>
           <div class="nav-item"><a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a></div>
         </nav>
-        <button class="cart-toggle" id="cartToggleBtn" type="button" onclick="toggleCartMenu()">
+        <button class="cart-toggle" id="cartToggleBtn" type="button" onclick="openCartMenu()">
           CART (<span id="cartCount">0</span>)
         </button>
       </div>
@@ -392,7 +392,6 @@
   <aside class="cart-menu" id="cartMenu" aria-label="購物車選單">
     <div class="cart-menu-head">
       <h2>購物車</h2>
-      <button class="close-menu" type="button" onclick="toggleCartMenu(false)">收合</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="subtotal-row">
@@ -425,7 +424,10 @@
             <div class="thumbs" id="thumbs"></div>
           </div>
           <div class="detail-panel">
-            <h2 id="detailTitle">The Andes Vol.1 Chile</h2>
+            <div class="detail-top">
+              <h2 id="detailTitle">The Andes Vol.1 Chile</h2>
+              <button class="hide-btn" type="button" onclick="hideDetail()">HIDE</button>
+            </div>
             <div class="detail-price" id="detailPrice">$1,400.00</div>
             <label class="qty-label" for="qtyInput">數量</label>
             <div class="qty-box">
@@ -508,26 +510,11 @@
       const isOpen = document.getElementById("detailCollapse").classList.contains("open");
       document.querySelectorAll("[data-view-id]").forEach((btn) => {
         const isCurrent = isOpen && btn.dataset.viewId === lastViewedId;
-        btn.textContent = isCurrent ? "HIDE" : "View";
         btn.classList.toggle("active", isCurrent);
       });
     }
 
-    function handleViewToggle(id) {
-      const collapse = document.getElementById("detailCollapse");
-      const isOpen = collapse.classList.contains("open");
-
-      if (isOpen && lastViewedId === id) {
-        collapse.classList.remove("open");
-        lastViewedId = null;
-        updateViewButtons();
-        const card = document.getElementById(`card-${id}`);
-        if (card) {
-          setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
-        }
-        return;
-      }
-
+    function openDetail(id) {
       const found = products.find((p) => p.id === id);
       if (!found) return;
       activeProduct = found;
@@ -539,11 +526,27 @@
       document.getElementById("addedNote").textContent = "";
       renderThumbs(found.gallery[0]);
 
+      const collapse = document.getElementById("detailCollapse");
       collapse.classList.add("open");
       updateViewButtons();
       requestAnimationFrame(() => {
         collapse.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    }
+
+    function hideDetail() {
+      const targetId = lastViewedId;
+      const collapse = document.getElementById("detailCollapse");
+      collapse.classList.remove("open");
+      lastViewedId = null;
+      updateViewButtons();
+
+      if (targetId) {
+        const card = document.getElementById(`card-${targetId}`);
+        if (card) {
+          setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+        }
+      }
     }
 
     function renderThumbs(activeSrc) {
@@ -592,7 +595,7 @@
       input.value = String(qty);
       addToCart(activeProduct.id, qty);
       document.getElementById("addedNote").textContent = `已加入 ${activeProduct.title} × ${qty}`;
-      toggleCartMenu(true);
+      openCartMenu();
     }
 
     function updateCartQty(id, delta) {
@@ -629,14 +632,29 @@
       `).join("");
     }
 
-    function toggleCartMenu(forceOpen) {
-      const menu = document.getElementById("cartMenu");
-      const btn = document.getElementById("cartToggleBtn");
-      const next = typeof forceOpen === "boolean" ? forceOpen : !menu.classList.contains("open");
-      menu.classList.toggle("open", next);
-      btn.classList.toggle("active", next);
+    function openCartMenu() {
+      document.getElementById("cartMenu").classList.add("open");
+      document.getElementById("cartToggleBtn").classList.add("active");
       document.getElementById("cartStatus").textContent = "";
     }
+
+    function closeCartMenu() {
+      document.getElementById("cartMenu").classList.remove("open");
+      document.getElementById("cartToggleBtn").classList.remove("active");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("cartMenu");
+      const btn = document.getElementById("cartToggleBtn");
+      if (!menu.classList.contains("open")) return;
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        closeCartMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCartMenu();
+    });
 
     function viewCartAction() {
       const status = document.getElementById("cartStatus");
@@ -665,8 +683,8 @@
           <h3>${p.title}</h3>
           <div class="price">${fmt(p.price)}</div>
           <div class="card-actions">
-            <button class="btn-outline" data-view-id="${p.id}" type="button" onclick="handleViewToggle('${p.id}')">View</button>
-            <button class="btn-outline" type="button" onclick="addToCart('${p.id}', 1); toggleCartMenu(true);">Add</button>
+            <button class="btn-outline" data-view-id="${p.id}" type="button" onclick="openDetail('${p.id}')">View</button>
+            <button class="btn-outline" type="button" onclick="addToCart('${p.id}', 1); openCartMenu();">Add</button>
           </div>
         </article>
       `).join("");
