@@ -1,1 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRINTS — SIBYL TSAI PHOTOGRAPHY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --header-bg: #2C2926;
+      --paper: #f6f5f2;
+      --ink: #161616;
+      --muted: #6b6b68;
+      --line: #e5e3de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      background: #ffffff;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
 
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      color: #ffffff;
+    }
+    .nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffffff;
+      padding: 6px 8px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: inline-grid;
+      place-items: center;
+      padding: 6px 16px;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      color: #ffffff;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-link .en, .nav-link .zh {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+    .nav-link .zh { opacity: 0; font-family: "Noto Serif TC", serif; }
+    .nav-item:hover > .nav-link, .nav-item:focus-within > .nav-link {
+      background: #ffffff;
+      color: var(--header-bg);
+    }
+    .nav-item:hover > .nav-link .en, .nav-item:focus-within > .nav-link .en { opacity: 0; }
+    .nav-item:hover > .nav-link .zh, .nav-item:focus-within > .nav-link .zh { opacity: 1; }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--header-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 60;
+    }
+    .nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+    }
+    .dropdown a:hover { background: #ffffff; color: var(--header-bg); }
+
+    .cart-toggle {
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+    .cart-toggle:hover { background: #ffffff; color: var(--header-bg); }
+
+    /* Page title bar */
+    .page-head {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-head h1 { font-size: 2rem; font-weight: 500; letter-spacing: 0.24em; }
+    .back-link {
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+    }
+    .back-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* Product detail matching PDF */
+    .product-detail {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+    }
+    .main-photo {
+      aspect-ratio: 4 / 3;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+    }
+    .main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .thumb {
+      aspect-ratio: 1 / 1;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .thumb.active { border-color: var(--ink); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .detail-panel { padding-top: 8px; }
+    .detail-panel h2 { font-size: 1.9rem; font-weight: 500; margin-bottom: 10px; }
+    .detail-price { font-size: 1.35rem; color: var(--ink); margin-bottom: 24px; }
+    .qty-label {
+      display: block;
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      margin-bottom: 20px;
+    }
+    .qty-box button {
+      width: 38px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .qty-box input {
+      width: 56px;
+      height: 40px;
+      border: 0;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      text-align: center;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .add-btn {
+      width: 100%;
+      max-width: 360px;
+      display: block;
+      padding: 13px 24px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .add-btn:hover { background: transparent; color: var(--ink); }
+    .added-note {
+      margin-top: 10px;
+      min-height: 22px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Series cards */
+    .series-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 28px 80px;
+    }
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-cover {
+      aspect-ratio: 4 / 3;
+      background: #e8e5de;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card h3 { font-size: 1.12rem; font-weight: 500; margin-bottom: 4px; }
+    .card .price { font-size: 0.98rem; color: var(--muted); margin-bottom: 14px; }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; }
+    .btn-outline {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+
+    /* Slide-over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 120;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(420px, 100vw);
+      height: 100%;
+      background: #ffffff;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: auto;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 { font-family: "Noto Serif TC", serif; font-size: 1.15rem; font-weight: 500; }
+    .close-drawer {
+      border: 1px solid var(--ink);
+      background: transparent;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item-title { font-size: 1rem; font-weight: 500; }
+    .cart-item-sub { font-size: 0.88rem; color: var(--muted); }
+    .cart-controls { display: flex; align-items: center; gap: 6px; }
+    .cart-controls button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+    .checkout-btn {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      font-family: "Noto Serif TC", serif;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .product-detail, .series-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand">Sibyl Tsai Photography</a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <div class="nav-item">
+            <a href="index.html" class="nav-link"><span class="en">HOME</span><span class="zh">首頁</span></a>
+          </div>
+          <div class="nav-item">
+            <a href="index.html#work" class="nav-link"><span class="en">WORK</span><span class="zh">作品</span></a>
+            <div class="dropdown" role="menu">
+              <a href="travel.html"><span>TRAVEL</span><span>旅遊</span></a>
+              <a href="portrait.html"><span>PORTRAIT</span><span>人物寫真</span></a>
+              <a href="stage.html"><span>STAGE</span><span>舞台</span></a>
+              <a href="prints.html"><span>PRINTS</span><span>周邊商品</span></a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a>
+          </div>
+        </nav>
+        <button class="cart-toggle" type="button" onclick="toggleCart(true)">
+          CART (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <h1>PRINTS</h1>
+    <a href="index.html#work" class="back-link">← BACK TO HOME</a>
+  </div>
+
+  <section class="product-detail" aria-label="Product detail">
+    <div>
+      <div class="main-photo">
+        <img id="mainImg" src="images/prints-vol1.jpg" alt="The Andes Vol.1 Chile" onerror="this.style.opacity='0.25'" />
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="detail-panel">
+      <h2 id="detailTitle">The Andes Vol.1 Chile</h2>
+      <div class="detail-price" id="detailPrice">$1,400.00</div>
+      <label class="qty-label" for="qtyInput">數量</label>
+      <div class="qty-box">
+        <button type="button" onclick="changeQty(-1)" aria-label="減少數量">−</button>
+        <input id="qtyInput" type="number" min="1" value="1" />
+        <button type="button" onclick="changeQty(1)" aria-label="增加數量">+</button>
+      </div>
+      <button class="add-btn" type="button" onclick="addCurrentToCart()">新增至購物車</button>
+      <div class="added-note" id="addedNote"></div>
+    </div>
+  </section>
+
+  <section class="series-wrap">
+    <div class="series-grid" id="seriesGrid"></div>
+  </section>
+
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="drawer" aria-label="購物車">
+      <div class="drawer-head">
+        <h2>購物車</h2>
+        <button class="close-drawer" type="button" onclick="toggleCart(false)">CLOSE</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>小計</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <button class="checkout-btn" type="button" onclick="checkoutByEmail()">送出預訂詢問</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div>Sibyl Tsai Photography · <a href="mailto:t.shihyu@gmail.com">t.shihyu@gmail.com</a></div>
+    <a href="https://www.instagram.com/sibyltsaidiary/" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: "andes-vol1",
+        title: "The Andes Vol.1 Chile",
+        price: 1400,
+        cover: "images/prints-vol1.jpg",
+        gallery: [
+          "images/prints-vol1.jpg",
+          "images/prints-vol1-2.jpg",
+          "images/prints-vol1-3.jpg",
+          "images/prints-vol1-4.jpg",
+          "images/prints-vol1-5.jpg"
+        ]
+      },
+      {
+        id: "andes-vol2",
+        title: "The Andes Vol.2 Bolivia",
+        price: 1400,
+        cover: "images/prints-vol2.jpg",
+        gallery: [
+          "images/prints-vol2.jpg",
+          "images/prints-vol1-2.jpg",
+          "images/prints-vol1-4.jpg"
+        ]
+      },
+      {
+        id: "andes-vol3",
+        title: "The Andes Vol.3 Peru",
+        price: 1400,
+        cover: "images/prints-vol3.jpg",
+        gallery: [
+          "images/prints-vol3.jpg",
+          "images/prints-vol1-4.jpg",
+          "images/prints-vol1-5.jpg"
+        ]
+      }
+    ];
+
+    let activeProduct = products[0];
+    let cart = JSON.parse(localStorage.getItem("sibyl_cart") || "[]");
+
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function selectProduct(id) {
+      const found = products.find((p) => p.id === id) || products[0];
+      activeProduct = found;
+      document.getElementById("detailTitle").textContent = found.title;
+      document.getElementById("detailPrice").textContent = fmt(found.price);
+      document.getElementById("qtyInput").value = 1;
+      document.getElementById("addedNote").textContent = "";
+      renderThumbs(found.gallery[0]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderThumbs(activeSrc) {
+      const thumbs = document.getElementById("thumbs");
+      const mainImg = document.getElementById("mainImg");
+      mainImg.src = activeSrc;
+      mainImg.alt = activeProduct.title;
+      thumbs.innerHTML = "";
+      activeProduct.gallery.forEach((src, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb" + (src === activeSrc ? " active" : "");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${activeProduct.title} ${i + 1}`;
+        img.onerror = () => { img.style.opacity = "0.2"; };
+        btn.appendChild(img);
+        btn.onclick = () => renderThumbs(src);
+        thumbs.appendChild(btn);
+      });
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById("qtyInput");
+      const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      input.value = next;
+    }
+
+    function addToCart(product, qty) {
+      const existing = cart.find((item) => item.id === product.id);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: product.id, title: product.title, price: product.price, qty });
+      saveAndRenderCart();
+    }
+
+    function addCurrentToCart() {
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
+      addToCart(activeProduct, qty);
+      document.getElementById("addedNote").textContent = `已加入 ${activeProduct.title} × ${qty}`;
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = cart.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem("sibyl_cart", JSON.stringify(cart));
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = totalCount;
+      document.getElementById("cartSubtotal").textContent = fmt(subtotal);
+
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = '<p style="color:var(--muted);font-family:\'Noto Serif TC\',serif;">購物車目前是空的。</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-sub">${fmt(item.price)} × ${item.qty}</div>
+          </div>
+          <div class="cart-controls">
+            <button type="button" onclick="updateCartQty('${item.id}', -1)">−</button>
+            <button type="button" onclick="updateCartQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function checkoutByEmail() {
+      if (!cart.length) return;
+      const lines = cart.map((i) => `- ${i.title} x ${i.qty} (${fmt(i.price * i.qty)})`).join("\n");
+      const subtotal = fmt(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
+      const body = encodeURIComponent(`你好，我想預約購買以下攝影集：\n\n${lines}\n\n小計：${subtotal}`);
+      window.location.href = `mailto:t.shihyu@gmail.com?subject=${encodeURIComponent("Prints 預約購買清單")}&body=${body}`;
+    }
+
+    function renderSeries() {
+      const grid = document.getElementById("seriesGrid");
+      grid.innerHTML = products.map((p) => `
+        <article class="card">
+          <div class="card-cover">
+            <img src="${p.cover}" alt="${p.title}" onerror="this.style.opacity='0.2'" />
+          </div>
+          <h3>${p.title}</h3>
+          <div class="price">${fmt(p.price)}</div>
+          <div class="card-actions">
+            <button class="btn-outline" type="button" onclick="selectProduct('${p.id}')">View</button>
+            <button class="btn-outline" type="button" onclick="addToCart(products.find(x=>x.id==='${p.id}'), 1); toggleCart(true);">Add</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderSeries();
+    selectProduct(products[0].id);
+    saveAndRenderCart();
+  </script>
+</body>
+</html>
