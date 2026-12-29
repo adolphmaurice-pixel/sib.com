@@ -107,7 +107,7 @@
     }
     .cart-toggle:hover, .cart-toggle.active { background: #ffffff; color: var(--header-bg); }
 
-    /* Compact Cart Menu Popover */
+    /* Compact Cart Menu Popover (stays open until CART is clicked again) */
     .cart-menu {
       position: fixed;
       top: 72px;
@@ -215,6 +215,7 @@
       font-size: 0.85rem;
       letter-spacing: 0.16em;
       cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
     }
     .filter-btn.active, .filter-btn:hover {
       border-color: var(--ink);
@@ -318,8 +319,19 @@
     .add-btn:hover { background: transparent; color: var(--ink); }
     .added-note { margin-top: 10px; min-height: 20px; font-family: "Noto Serif TC", serif; font-size: 0.86rem; color: var(--muted); }
 
-    /* Grid */
-    .series-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    /* Grid + smooth category transition */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .series-grid.is-switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
     .card {
       border: 1px solid var(--line);
       background: var(--paper);
@@ -382,7 +394,7 @@
           </div>
           <div class="nav-item"><a href="index.html#about" class="nav-link"><span class="en">ABOUT</span><span class="zh">關於我</span></a></div>
         </nav>
-        <button class="cart-toggle" id="cartToggleBtn" type="button" onclick="openCartMenu()">
+        <button class="cart-toggle" id="cartToggleBtn" type="button" onclick="toggleCartMenu()">
           CART (<span id="cartCount">0</span>)
         </button>
       </div>
@@ -502,6 +514,7 @@
     let activeProduct = products[0];
     let lastViewedId = null;
     let currentFilter = "all";
+    let filterTimer = null;
     let cart = JSON.parse(localStorage.getItem("sibyl_cart") || "[]");
 
     const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -635,25 +648,23 @@
     function openCartMenu() {
       document.getElementById("cartMenu").classList.add("open");
       document.getElementById("cartToggleBtn").classList.add("active");
-      document.getElementById("cartStatus").textContent = "";
     }
 
-    function closeCartMenu() {
-      document.getElementById("cartMenu").classList.remove("open");
-      document.getElementById("cartToggleBtn").classList.remove("active");
-    }
-
-    document.addEventListener("click", (e) => {
+    function toggleCartMenu() {
       const menu = document.getElementById("cartMenu");
       const btn = document.getElementById("cartToggleBtn");
-      if (!menu.classList.contains("open")) return;
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        closeCartMenu();
-      }
-    });
+      const next = !menu.classList.contains("open");
+      menu.classList.toggle("open", next);
+      btn.classList.toggle("active", next);
+      if (next) document.getElementById("cartStatus").textContent = "";
+    }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeCartMenu();
+      if (e.key === "Escape") {
+        const menu = document.getElementById("cartMenu");
+        menu.classList.remove("open");
+        document.getElementById("cartToggleBtn").classList.remove("active");
+      }
     });
 
     function viewCartAction() {
@@ -666,10 +677,18 @@
     }
 
     function setFilter(filter, btn) {
+      if (filter === currentFilter) return;
       currentFilter = filter;
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      renderSeries();
+
+      const grid = document.getElementById("seriesGrid");
+      clearTimeout(filterTimer);
+      grid.classList.add("is-switching");
+      filterTimer = setTimeout(() => {
+        renderSeries();
+        requestAnimationFrame(() => grid.classList.remove("is-switching"));
+      }, 170);
     }
 
     function renderSeries() {
